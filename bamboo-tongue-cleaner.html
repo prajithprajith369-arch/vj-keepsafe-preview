@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalized Bamboo Tongue Cleaner | V&amp;J Keepsafe Creations</title>
+<meta name="description" content="An everyday oral-care essential, turned into a meaningful extension of your dental practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&amp;family=Inter+Tight:wght@500;600;800&amp;family=Newsreader:opsz,wght@6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#173B28}a:hover{color:#2E6043}
+.page img{image-rendering:auto}
+.copy{pointer-events:none}.copy a{pointer-events:auto}
+.toy{position:absolute;left:0;top:0;height:auto;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;will-change:transform;filter:drop-shadow(0 18px 18px rgba(23,59,40,.18))}
+.toy.far{opacity:.85}
+.toy.held{cursor:grabbing;animation:none!important}
+.inl{display:inline-block;height:.82em;width:auto;vertical-align:-.12em;margin:0 .06em;filter:drop-shadow(0 8px 10px rgba(23,59,40,.22));animation:pop 4s ease-in-out infinite}
+.inl.r{transform:rotate(6deg);animation-delay:-2s}
+@keyframes pop{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.navlinks a{text-decoration:none}
+.btn{transition:transform .2s ease, background-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+@media (max-width: 900px){.hide-md{display:none}}
+@media (max-width: 640px){.hide-sm{display:none}.navlinks{display:none}}
+.flock{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;animation:fly 30s linear 1 both;animation-play-state:paused}
+.birds-go .flock{animation-play-state:running}
+@keyframes fly{0%{transform:translate(105%,105%)}100%{transform:translate(-25%,-35%)}}
+.bird{position:absolute;width:var(--w,16px);height:auto;color:#1E1430;opacity:.9}
+.bird path{transform-origin:50% 60%;animation:flap var(--f,.55s) ease-in-out infinite alternate;animation-play-state:paused}
+.birds-go .bird path{animation-play-state:running}
+.flock.done{display:none}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
+.rv-stage{position:absolute;left:0;right:0;z-index:2;--ch:340px;--cy:30px;--r:720px;perspective:2200px;perspective-origin:50% 40%;display:flex;justify-content:center;align-items:center;pointer-events:none;overflow:hidden;border-radius:28px;image-rendering:auto}
+.rv-ring{position:relative;width:260px;height:340px;transform-style:preserve-3d;transform:translateZ(calc(-1 * var(--r))) rotateX(-7deg);transition:transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:auto;cursor:grab;touch-action:pan-y;top:calc(-1 * var(--cy))}
+.rv-ring.dragging{transition:none;cursor:grabbing}
+@keyframes rvSpin{from{transform:translateZ(calc(-1 * var(--r))) rotateX(-7deg) rotateY(0deg)}to{transform:translateZ(calc(-1 * var(--r))) rotateX(-7deg) rotateY(-360deg)}}
+.rc{position:absolute;inset:0;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pc img.pc-holly{position:absolute;z-index:2;top:-6px;left:-4px;width:30%;height:auto;aspect-ratio:auto;border:0;border-radius:0;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.pc img.pc-holly.r{left:auto;right:-4px;transform:scaleX(-1)}
+.rc{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.rv-ring.has-open .rc:not(.open){opacity:.25}
+.rc.open .pc{transform:none!important;cursor:default}
+.pc{position:relative;cursor:pointer}
+.pc:focus-visible{outline:3px solid #F6F3E8;outline-offset:3px}
+.pc-x{position:absolute;z-index:3;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:#F6F3E8;color:#173B28;display:none;place-items:center;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.rc.open .pc-x{display:grid}
+.pc-x:focus-visible,.rv-btn:focus-visible{outline:3px solid #173B28;outline-offset:2px}
+.rv-nav{position:absolute;right:clamp(20px,3vw,44px);top:30px;display:flex;gap:10px;pointer-events:auto;z-index:3}
+.rv-btn{width:46px;height:46px;border-radius:50%;border:0;background:#F6F3E8;color:#173B28;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(23,20,40,.6);transition:transform .2s}
+.rv-btn:hover{transform:translateY(-2px)}
+.pc{width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:34px 28px 22px;border-radius:24px;color:#F6F3E8;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 26px 50px -26px rgba(23,20,40,.6);transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
+.rc:hover .pc{transform:translateY(-10px) scale(1.03)}
+.pc img{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:16px;border:3px solid rgba(246,243,232,.92)}
+.pc b{font-size:18px;font-weight:700;line-height:1.15;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pc .price{padding:5px 12px;border-radius:999px;background:#F6F3E8;font-size:14px;font-weight:700}
+.pc-head{position:absolute;z-index:3;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:0 clamp(20px,3vw,44px);box-sizing:border-box;pointer-events:none}
+.pc-more{position:absolute;right:clamp(20px,3vw,44px);bottom:0;pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:#F6F3E8;color:#173B28;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 10px 24px -12px rgba(23,20,40,.6);transition:transform .2s}
+.pc-more:hover{transform:translateY(-2px);color:#173B28}
+@media (max-width:640px){.eve{height:440px!important}.rv-stage{--r:490px;--ch:278px;--cy:38px;height:440px!important}.rv-ring{width:200px;height:278px}.pc{padding:22px 18px 14px;gap:6px;border-radius:18px}.pc img{border-radius:12px;border-width:2px}.pc b{font-size:14px}.pc .price{font-size:12px;padding:4px 10px}.pc-title{max-width:62%!important}.pc-title p{font-size:10px!important;margin-bottom:6px!important}.pc-title h2{font-size:24px!important;line-height:1.05!important}.pc-title{text-shadow:0 1px 3px rgba(18,10,40,.55);background:rgba(24,16,52,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:12px 14px 13px;border-radius:16px;box-shadow:0 10px 30px -14px rgba(10,6,30,.6);margin:-14px 0 0 -14px}.rv-nav{top:14px!important;right:14px!important;gap:6px}.rv-btn{width:34px;height:34px}.rv-btn svg{width:14px;height:14px}.pc-title p{opacity:1!important}.rv-stage{--cy:14px}.pc-head{height:calc(162vw - 138px)!important}}
+.mq{display:flex;width:max-content;will-change:transform}
+/* --mh: meadow height; the solid grass line sits 31.7% down the meadow image, placed just over the bottom of the stump */
+.tw{--mh:max(260px, calc((100vw - 28px) / 6));--mb:calc(0.683 * var(--mh) - 20px);margin-bottom:var(--mb)}
+.night{position:absolute;z-index:0;left:0;right:0;bottom:calc(-1 * var(--mb));border-radius:0 0 28px 28px;overflow:clip;background:#0B1440}
+.night .nw{position:absolute;left:0;right:0;top:-100vh;bottom:0;display:flex;flex-direction:column;justify-content:flex-end}
+.night .np{position:sticky;bottom:0;flex:none;height:100vh;background:#0B1440 url(img/sky-night-pixel.webp) center bottom/cover no-repeat;image-rendering:pixelated}
+.night::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:170px;background:linear-gradient(#EEF3EC,rgba(238,243,236,0));pointer-events:none}
+.ns{position:relative;z-index:4;min-height:85vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16vh 24px 14vh;color:#F6F3E8;text-shadow:0 2px 18px rgba(6,10,40,.55)}
+.ns-eb{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+.ns h2{margin:0 0 18px;max-width:14ch;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.02em}
+.ns-lede{margin:0 0 30px;max-width:520px;font-size:17px;line-height:1.55;opacity:.88}
+.ns-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:12px;min-height:62px;padding:0 16px 0 34px;border-radius:999px;color:#fff;font-weight:600;font-size:16.5px;letter-spacing:.01em;text-decoration:none;text-shadow:0 1px 10px rgba(4,10,30,.55);border:1.5px solid transparent;background:linear-gradient(#0E1A2E,#0E1A2E) padding-box,linear-gradient(115deg,#8FF5CF,#F6F3E8 35%,#FF9AAE 65%,#8FF5CF) border-box;box-shadow:0 18px 40px -16px rgba(0,0,0,.75),0 0 36px -8px rgba(143,245,207,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.ns-btn .mg{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden}
+.ns-btn .mg i{position:absolute;width:58%;height:140%;border-radius:50%;opacity:.9;filter:blur(16px);will-change:transform;animation:mgd 9s ease-in-out infinite alternate}
+.ns-btn .mg i:nth-child(1){left:-14%;top:-40%;background:#1E9E6A}
+.ns-btn .mg i:nth-child(2){left:28%;top:10%;background:#C8344A;animation-duration:11s;animation-delay:-4s}
+.ns-btn .mg i:nth-child(3){left:62%;top:-50%;background:#3ED2C2;animation-duration:13s;animation-delay:-8s}
+.ns-btn .mg::after{content:"";position:absolute;left:28%;right:28%;bottom:-55%;height:80%;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(16px);will-change:transform,opacity;animation:mgp 4.5s ease-in-out infinite}
+.ns-btn::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ns-btn>span:not(.mg){position:relative;z-index:1}
+.ns-btn .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#F6F3E8;color:#173B28;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ns-btn .ic svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ns-btn:hover .ic{transform:scale(1.08)}
+.ns-btn:hover .ic svg{transform:rotate(45deg)}
+.ns-btn:hover{transform:translateY(-3px) scale(1.02);color:#fff;box-shadow:0 24px 46px -16px rgba(0,0,0,.8),0 0 52px -6px rgba(255,154,174,.55)}
+.ns-btn:hover::before{transform:translateX(130%)}
+.ns-btn:hover .mg i{animation-duration:3.5s}
+.ns-btn:focus-visible{outline:3px solid #F6F3E8;outline-offset:4px}
+@keyframes mgd{0%{transform:translate(0,0) scale(1)}50%{transform:translate(28%,12%) scale(1.25)}100%{transform:translate(-18%,-6%) scale(.9)}}
+@keyframes mgp{0%,100%{opacity:.55;transform:scaleX(1)}50%{opacity:.85;transform:scaleX(1.2)}}
+@media (prefers-reduced-motion: reduce){.ns-btn .mg i,.ns-btn .mg::after{animation:none!important}}
+.meadow{position:absolute;z-index:2;left:0;right:0;bottom:calc(-1 * var(--mb));height:var(--mh);border-radius:0 0 28px 28px;overflow:hidden;pointer-events:none;display:flex;justify-content:center}
+.meadow img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+@media (max-width:640px){.night{top:calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px + 440px + 10px)!important}.night::after{height:50px}.tw{--mh:150px;--mb:calc(0.683 * var(--mh) - 9px)}}
+.bento{--mh:max(260px, calc((100vw - 28px) / 6));position:relative;z-index:4;margin-top:calc(-1 * var(--mh) - 40px);padding:0 clamp(10px,3vw,48px)}
+.bg-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:14px}
+.bx{border-radius:26px;padding:26px 26px 24px;background:#F6F3E8;color:#173B28;box-shadow:0 30px 60px -30px rgba(4,8,30,.75);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.bx h3{margin:0 0 10px;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1.05;letter-spacing:-.015em}
+.bx p{margin:0;font-size:15px;line-height:1.55}
+.bx .k{margin:0 0 12px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.bx-about{grid-column:span 2;grid-row:span 2;background:#173B28;color:#F6F3E8;justify-content:space-between}
+.bx-about img{width:64px;height:auto;border-radius:14px;background:#F6F3E8;padding:6px;box-sizing:border-box}
+.bx-about h3{font-size:clamp(32px,3.4vw,50px);max-width:13ch;margin-top:22px}
+.bx-about p{opacity:.85;max-width:46ch}
+.bx-about .fam{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.bx-about .fam span,.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.bx-about .fam span{background:rgba(246,243,232,.12);border:1px solid rgba(246,243,232,.2)}
+.bx-coll{grid-column:span 2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{background:#fff;border:1px solid rgba(23,59,40,.12);color:#173B28}
+.chip i{font-style:normal;color:#8A2839;font-weight:700}
+.bx-steps{grid-row:span 2;background:#DCE8D9}
+.bx-steps ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.bx-steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:14px;line-height:1.45}
+.bx-steps li b{display:block;font-size:15px}
+.bx-steps li span:first-child{font-family:'Newsreader',Georgia,serif;font-size:24px;line-height:1;color:#8A2839}
+.bx-quote{background:#8A2839;color:#F6F3E8;justify-content:space-between}
+.bx-quote blockquote{margin:0;font-family:'Newsreader',Georgia,serif;font-size:19px;line-height:1.3}
+.bx-quote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;opacity:.85}
+.bx-vals{grid-column:span 2;flex-direction:row;gap:22px;align-items:flex-start}
+.bx-vals div{flex:1}
+.bx-vals b{display:block;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:22px;margin:10px 0 6px}
+.bx-vals p{font-size:14px;opacity:.8}
+.bx-vals svg{color:#8A2839}
+.bx-contact{background:#0E1A2E;color:#F6F3E8;justify-content:space-between;text-decoration:none;transition:transform .3s}
+.bx-contact:hover{transform:translateY(-3px);color:#F6F3E8}
+.bx-contact .ic{align-self:flex-end;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#F6F3E8;color:#173B28;transition:transform .3s}
+.bx-contact:hover .ic{transform:rotate(45deg)}
+.bx-contact p{opacity:.8;font-size:14px}
+.bx-contact h3{margin-top:auto}
+/* each bento box sits on one of the shop product photos, tinted in the box colour so the text stays readable */
+.bx-about{background:linear-gradient(160deg,rgba(23,59,40,.95) 35%,rgba(23,59,40,.72)),url(img/products/keepsafe-treasures.webp) center / cover no-repeat}
+.bx-coll{background:linear-gradient(90deg,rgba(246,243,232,.97) 40%,rgba(246,243,232,.78)),url(img/products/wedding-baskets.webp) center / cover no-repeat}
+.bx-steps{background:linear-gradient(180deg,rgba(220,232,217,.96) 45%,rgba(220,232,217,.8)),url(img/products/customized-chains.webp) center / cover no-repeat}
+.bx-quote{background:linear-gradient(160deg,rgba(138,40,57,.95) 40%,rgba(138,40,57,.74)),url(img/products/baptism-gifts.webp) center / cover no-repeat}
+.bx-vals{background:linear-gradient(90deg,rgba(246,243,232,.97) 45%,rgba(246,243,232,.8)),url(img/products/personalized-bracelets.webp) center / cover no-repeat}
+.bx-contact{background:linear-gradient(160deg,rgba(14,26,46,.94) 40%,rgba(14,26,46,.7)),url(img/products/gift-hampers.webp) center / cover no-repeat}
+@media (max-width:980px){.bg-grid{grid-template-columns:repeat(2,1fr)}.bx-about,.bx-coll,.bx-vals{grid-column:span 2}.bx-about{grid-row:auto}.bx-steps{grid-row:span 2}}
+@media (max-width:640px){.bg-grid{grid-template-columns:1fr}.bx-about,.bx-coll,.bx-vals,.bx-steps{grid-column:auto;grid-row:auto}.bx-vals{flex-direction:column;gap:14px}.bx{padding:22px 20px}}
+.clash{position:relative;margin:clamp(72px,10vw,140px) auto 0;max-width:none;text-align:center;padding:clamp(56px,7vw,96px) clamp(14px,3vw,48px) clamp(40px,5vw,64px);border-radius:28px;overflow:hidden;background:#F3E7D2 url(img/bamboo-pixel.webp) center bottom/cover no-repeat;image-rendering:pixelated}
+.clash>*{image-rendering:auto}
+.clash .k{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8A2839}
+.clash h2{margin:0 auto 14px;max-width:16ch;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,4.8vw,70px);line-height:1;letter-spacing:-.02em}
+.clash .lede{margin:0 auto;max-width:540px;font-size:17px;line-height:1.55;opacity:.8}
+.cl-stage{position:relative;height:clamp(260px,32vw,420px);margin:18px 0 0}
+.cl-stage img{position:absolute;top:50%;left:50%;width:min(620px,70vw);height:auto;will-change:transform;filter:drop-shadow(0 24px 22px rgba(23,59,40,.22))}
+.cl-burst{position:absolute;top:50%;left:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,214,110,.35) 35%,transparent 68%);opacity:0;transform:scale(.3);pointer-events:none}
+.cl-burst.on{animation:clb .9s ease-out forwards}
+@keyframes clb{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.1)}100%{opacity:.35;transform:scale(1.5)}}
+.cl-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:980px;margin:6px auto 0;text-align:left}
+.cl-card{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:26px;background:#F6F3E8;color:#173B28;text-decoration:none;box-shadow:0 0 0 1px rgba(23,59,40,.08),0 20px 40px -28px rgba(23,59,40,.5);transition:transform .3s}
+.cl-card:hover{transform:translateY(-3px);color:#173B28}
+.cl-card h3{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:28px;line-height:1.05}
+.cl-card p{margin:0;font-size:15px;line-height:1.55;opacity:.8}
+.cl-card .go{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px}
+.cl-card .go span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#173B28;color:#F6F3E8;transition:transform .3s}
+.cl-card:hover .go span{transform:rotate(45deg)}
+.cl-card.wine .go span{background:#8A2839}
+@media (max-width:640px){.cl-cards{grid-template-columns:1fr}}
+.ft{margin-top:clamp(72px,10vw,140px);border-radius:28px;overflow:hidden;background:#F6F3E8;color:#173B28;box-shadow:0 0 0 1px rgba(23,59,40,.07)}
+.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.2fr;gap:32px;padding:clamp(32px,4vw,56px) clamp(22px,4vw,56px) 28px}
+.ft-brand{display:flex;flex-direction:column;gap:14px}
+.ft-brand a.lg{display:flex;align-items:center;gap:12px;text-decoration:none;color:#173B28;font-family:'Newsreader',Georgia,serif;font-size:22px}
+.ft-brand img{width:48px;height:auto;border-radius:10px}
+.ft-brand p{margin:0;font-size:14px;line-height:1.55;opacity:.75;max-width:34ch}
+.ft-made{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#141414;color:#fff;font-size:12px;font-weight:600;text-decoration:none}
+.ft-made i{width:7px;height:7px;border-radius:50%;background:#c6f432}
+.ft h4{margin:4px 0 14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+.ft ul a{color:#173B28;text-decoration:none}
+.ft ul a:hover{color:#8A2839}
+.ft-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 clamp(22px,4vw,56px);padding:20px 0 24px;border-top:1px solid rgba(23,59,40,.12);font-size:13px;opacity:.75}
+.ft-art{position:relative;height:clamp(200px,26vw,380px);background:#0B1440 url(img/sky-night-pixel.webp) center 40%/cover no-repeat;image-rendering:pixelated;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.ft-art b{position:relative;z-index:1;margin-bottom:clamp(18px,3vw,40px);font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(76px,17vw,270px);line-height:.8;letter-spacing:-.035em;color:#F6F3E8;text-shadow:0 0 40px rgba(255,214,110,.45),0 6px 30px rgba(6,10,40,.6);white-space:nowrap}
+.ft-art img{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:42%;object-fit:cover;object-position:center top;image-rendering:auto}
+@media (max-width:900px){.ft-top{grid-template-columns:1fr 1fr}.ft-brand{grid-column:span 2}}
+@media (max-width:520px){.ft-top{grid-template-columns:1fr}.ft-brand{grid-column:auto}}
+@media (prefers-reduced-motion: reduce){.cl-burst.on{animation:none;opacity:.4}}
+.mbar{display:none}
+@media (max-width:640px){.mbar{display:flex;align-items:center;gap:6px;flex-shrink:0}header>div{padding:0 2px!important;gap:8px!important}header>div>a:first-child{gap:8px!important;min-width:0}header>div>a:first-child img{width:34px!important;height:34px!important}
+.nav-call{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;background:#173B28;color:#F6F3E8;font-size:13.5px;font-weight:700;text-decoration:none}
+.nav-call:hover{color:#F6F3E8}
+.mnav summary{list-style:none;display:grid;place-content:center;gap:4px;width:38px;height:38px;border-radius:50%;background:#F6F3E8;box-shadow:0 0 0 1.5px #173B28 inset;cursor:pointer}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary span{display:block;width:16px;height:2px;border-radius:2px;background:#173B28;transition:transform .25s,opacity .2s}
+.mnav[open] summary span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.mnav[open] summary span:nth-child(2){opacity:0}
+.mnav[open] summary span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav summary:focus-visible{outline:3px solid #173B28;outline-offset:2px}
+.mnav-panel{position:absolute;left:0;right:0;top:58px;display:flex;flex-direction:column;padding:10px;border-radius:24px;background:#F6F3E8;box-shadow:0 24px 50px -20px rgba(23,59,40,.45),0 0 0 1px rgba(23,59,40,.08);animation:mnavIn .25s cubic-bezier(.2,.8,.2,1)}
+.mnav-panel a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border-radius:14px;font-family:'Newsreader',Georgia,serif;font-size:24px;color:#173B28;text-decoration:none}
+.mnav-panel a:hover{background:rgba(23,59,40,.06)}
+.mnav-panel a.mnav-shop{margin-top:8px;justify-content:center;gap:8px;background:#173B28;color:#F6F3E8;font-family:'Inter Tight',system-ui,sans-serif;font-size:15px;font-weight:700;border-radius:999px}}
+@keyframes mnavIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+.navlinks{display:none!important}
+.brand-name{font-size:clamp(14px,4.3vw,18px)!important;white-space:normal!important;line-height:1.05}
+.copy{padding-top:max(150px,19vh)!important}
+.bento{margin-top:32vh;padding:0 2px}
+.bg-grid{grid-template-columns:1fr 1fr;gap:10px}
+.bx{padding:18px 16px 16px;border-radius:22px}
+.bx h3{font-size:22px}
+.bx p{font-size:13.5px;line-height:1.5}
+.bx .k{font-size:10.5px;margin-bottom:10px}
+.bx-about{grid-column:1 / -1;grid-row:auto;order:1}
+.bx-about>div:first-child{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:center}
+.bx-about img{width:52px;border-radius:12px}
+.bx-about h3{font-size:25px;margin:0;max-width:none}
+.bx-about p{grid-column:1 / -1;margin-top:12px}
+.bx-about .fam{margin-top:14px}
+.bx-about .fam span{padding:6px 11px;font-size:12px}
+.bx-coll{grid-column:1 / -1;order:2;padding-right:0}
+.bx-coll .chips{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:max-content;gap:7px;overflow-x:auto;padding-right:16px;scroll-snap-type:x proximity;scrollbar-width:none}
+.bx-coll .chips::-webkit-scrollbar{display:none}
+.chip{font-size:12.5px;padding:7px 11px;scroll-snap-align:start}
+.bx-steps{grid-column:1 / -1;grid-row:auto;order:3}
+.bx-steps ol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bx-steps li{display:block;padding:12px;border-radius:16px;background:rgba(255,255,255,.55);font-size:12.5px}
+.bx-steps li span:first-child{display:block;font-size:20px;margin-bottom:6px}
+.bx-steps li b{font-size:14px;margin-bottom:2px}
+.bx-vals{grid-column:1 / -1;order:4;flex-direction:row!important;gap:10px!important}
+.bx-vals b{font-size:16px;margin:8px 0 4px}
+.bx-vals p{font-size:12px!important}
+.bx-vals svg{width:22px;height:22px}
+.bx-quote{order:5;grid-column:auto}
+.bx-quote blockquote{font-size:15.5px}
+.bx-quote cite{font-size:11.5px;margin-top:10px}
+.bx-contact{order:6;min-height:170px}
+.bx-contact h3{font-size:21px}
+.bx-contact p{font-size:12px}
+.bx-contact .ic{width:36px;height:36px}
+.ns{min-height:0;padding:15vh 20px 13vh}
+.clash{margin-top:64px;padding:48px 12px 28px;border-radius:24px;background-color:#BCE4CB;background-size:190% auto;background-position:center bottom}
+.clash h2{font-size:36px}
+.clash .lede{font-size:15.5px;padding:0 12px}
+.cl-stage{height:210px;margin-top:6px}
+.cl-stage img{width:86vw}
+.cl-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:4px 14px 10px;scrollbar-width:none}
+.cl-cards::-webkit-scrollbar{display:none}
+.cl-card{flex:0 0 82%;scroll-snap-align:center;padding:20px;border-radius:22px}
+.cl-card h3{font-size:23px}
+.cl-card p{font-size:14px}
+.ft{margin-top:64px;border-radius:24px}
+.ft-top{grid-template-columns:1fr 1fr!important;gap:26px 16px;padding:28px 20px 22px}
+.ft-brand,.ft-top>div:last-child{grid-column:1 / -1!important}
+.ft ul{font-size:14px;gap:9px}
+.ft-bar{flex-direction:column;gap:6px;margin:0 20px;font-size:12px}
+.ft-art{height:190px}
+.ft-art b{font-size:27vw;margin-bottom:46px}
+.ft-art img{height:30%}
+}
+@media (max-width:640px) and (max-height:700px){.copy{padding-top:140px!important}}
+/* phone only: a few single pixel clouds drift left to right across the hero (behind the tree); one small cloud passes in front of the tree */
+.hclouds,.clouds{display:none}
+@media (max-width:640px){.hclouds{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}.clouds{display:block;position:absolute;z-index:2;left:0;right:0;top:calc(0.239 * min(1060px, 128vw) - 170px);height:170px;overflow:hidden;border-radius:0 0 28px 28px;pointer-events:none}.hc{position:absolute;left:0;height:auto;image-rendering:pixelated;will-change:transform;animation:hcDrift linear infinite both}.hc1{top:4%;width:58px;opacity:.9;animation-duration:58s;animation-delay:-20s}.hc2{top:63%;width:104px;animation-duration:80s;animation-delay:-52s}.hc3{top:79%;width:150px;animation-duration:96s;animation-delay:-14s}.hc4{bottom:14px;width:64px;animation-duration:46s;animation-delay:-30s}}
+@keyframes hcDrift{from{transform:translateX(-110%)}to{transform:translateX(100vw)}}
+@media (prefers-reduced-motion: reduce){.hc{animation:none;transform:translateX(30vw)}}
+@media (max-width:640px){.t-horse,.t-gift{display:none!important}.hero{height:calc(100vh - 58px)!important;height:calc(100svh - 58px)!important}.tw{padding-bottom:60px}.tree{margin-top:-60px!important}.meadow{bottom:calc(-1 * var(--mb) + 60px)}}
+@media (max-width:640px){.bx-about p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.bx-vals,.bx-quote{display:none!important}.bx-about p{opacity:1;font-size:14px}.bx-vals b{font-size:15px;margin:6px 0 0}.bx-steps li{padding:10px}.bx-steps li span:first-child{font-size:17px;margin-bottom:4px}.bx-coll .chips{grid-template-rows:auto}}
+.rv-on .rv{transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv-on .rv:not(.in){opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion: reduce){.toy,.inl,.flock,.bird path{animation:none!important}.rv-ring{animation:none;transform:translateZ(calc(-1 * var(--r))) rotateX(-7deg)}}
+
+.pp{max-width:1280px;margin:0 auto}
+.pp-hero{position:relative;border-radius:28px;overflow:hidden;background:#BCE4CB url(img/bamboo-pixel.webp) center bottom/cover no-repeat;image-rendering:pixelated;padding:clamp(56px,8vw,110px) clamp(18px,4vw,64px) 0;text-align:center;box-shadow:0 0 0 1px rgba(23,59,40,.06),0 10px 30px rgba(23,59,40,.14)}
+.pp-hero>*{image-rendering:auto}
+.pp-hero .k,.pp .k{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8A2839}
+.pp-hero h1{margin:0 auto 16px;max-width:14ch;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(40px,6vw,88px);line-height:.98;letter-spacing:-.02em}
+.pp-hero .lede{margin:0 auto;max-width:560px;font-size:clamp(16px,1.4vw,19px);line-height:1.55}
+.pp-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.pp-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#173B28;color:#F6F3E8;font-weight:700;font-size:14.5px;text-decoration:none;transition:transform .2s}
+.pp-btn:hover{transform:translateY(-2px);color:#F6F3E8}
+.pp-btn.ghost{background:#F6F3E8;color:#173B28;box-shadow:0 0 0 1.5px #173B28 inset}
+.pp-btn.ghost:hover{color:#173B28}
+.pp-prod{display:block;width:min(720px,92%);height:auto;margin:clamp(28px,4vw,48px) auto 0;filter:drop-shadow(0 26px 24px rgba(23,59,40,.28));animation:ppFloat 6s ease-in-out infinite}
+@keyframes ppFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(-1deg)}}
+.pp-strip{overflow:hidden;margin:14px 0 0;border-radius:999px;background:#173B28;color:#F6F3E8}
+.pp-strip div{display:flex;width:max-content;animation:ppMq 34s linear infinite}
+.pp-strip span{padding:14px 18px;font-size:13px;font-weight:700;letter-spacing:.14em;white-space:nowrap}
+.pp-strip span:nth-child(even){color:#E9C46A;padding:14px 4px}
+@keyframes ppMq{to{transform:translateX(-50%)}}
+.pp-sec{margin-top:clamp(64px,9vw,120px);padding:0 clamp(4px,2vw,24px)}
+.pp-sec h2{margin:0 0 12px;max-width:18ch;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(34px,4.4vw,62px);line-height:1;letter-spacing:-.02em}
+.pp-sec .sub{margin:0;max-width:56ch;font-size:16px;line-height:1.55;opacity:.75}
+.pp-acc{display:flex;gap:10px;height:clamp(380px,40vw,520px);margin-top:28px}
+.pp-pan{position:relative;flex:1;min-width:0;border-radius:24px;overflow:hidden;background:#173B28;color:#F6F3E8;cursor:pointer;transition:flex .6s cubic-bezier(.2,.8,.2,1);outline:none}
+.pp-pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pp-pan::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,20,0) 35%,rgba(14,26,20,.88))}
+.pp-pan .n{position:absolute;z-index:1;left:18px;top:16px;font-size:13px;font-weight:700;opacity:.9}
+.pp-pan .t{position:absolute;z-index:1;left:18px;right:18px;bottom:18px}
+.pp-pan .t small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;opacity:.8}
+.pp-pan .t b{display:block;margin-top:6px;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:26px;line-height:1.05}
+.pp-pan .t p{margin:8px 0 0;max-width:42ch;font-size:14px;line-height:1.5;opacity:0;max-height:0;transition:opacity .4s,max-height .5s}
+.pp-pan.on{flex:3.2}
+.pp-pan.on .t p{opacity:.9;max-height:120px}
+.pp-pan:not(.on) .t b{font-size:18px}
+.pp-pan:focus-visible{box-shadow:0 0 0 3px #8A2839}
+.pp-what{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:28px}
+.pp-quote{margin:0;padding:clamp(26px,3vw,40px);border-radius:26px;background:linear-gradient(160deg,rgba(23,59,40,.95) 40%,rgba(23,59,40,.75)),var(--img) center/cover;color:#F6F3E8;font-family:'Newsreader',Georgia,serif;font-size:clamp(22px,2.2vw,30px);line-height:1.25;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px}
+.pp-quote cite{margin-top:18px;font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.pp-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp-feat{padding:20px;border-radius:22px;background:#F6F3E8;box-shadow:0 0 0 1px rgba(23,59,40,.08)}
+.pp-feat i{font-style:normal;font-size:24px}
+.pp-feat b{display:block;margin:10px 0 6px;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:21px;line-height:1.1}
+.pp-feat p{margin:0;font-size:14px;line-height:1.5;opacity:.75}
+.pp-uses{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:28px}
+.pp-uses span{padding:22px 12px;border-radius:20px;background:#DCE8D9;text-align:center;font-weight:700;font-size:14px}
+.pp-vals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.pp-vals div{display:flex;align-items:center;gap:14px;padding:20px 22px;border-radius:22px;background:#F6F3E8;box-shadow:0 0 0 1px rgba(23,59,40,.08);font-family:'Newsreader',Georgia,serif;font-size:21px;line-height:1.15}
+.pp-vals i{font-style:normal;font-size:26px}
+.pp-end{position:relative;margin-top:clamp(64px,9vw,120px);padding:clamp(48px,7vw,96px) 20px;border-radius:28px;overflow:hidden;text-align:center;color:#F6F3E8;background:#0B1440 url(img/sky-night-pixel.webp) center bottom/cover no-repeat;image-rendering:pixelated;text-shadow:0 2px 18px rgba(6,10,40,.55)}
+.pp-end>*{image-rendering:auto}
+.pp-end h2{margin:0 auto 14px;max-width:20ch;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(32px,4.4vw,60px);line-height:1.05}
+.pp-end p{margin:0 0 24px;font-size:16px;opacity:.9}
+.pp-end .k{color:#E9C46A}
+.pp-end .pp-btn{background:#F6F3E8;color:#173B28;text-shadow:none}
+.rv-on .rv{transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv-on .rv:not(.in){opacity:0;transform:translateY(28px)}
+@media (max-width:900px){.pp-what{grid-template-columns:1fr}.pp-uses{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+.pp-hero{padding:44px 16px 0;border-radius:24px}
+.pp-hero h1{font-size:40px}
+.pp-cta .pp-btn{flex:1 1 100%;justify-content:center}
+.pp-prod{width:110%;margin-left:-5%}
+.pp-acc{flex-direction:column;height:auto}
+.pp-pan,.pp-pan.on{flex:none;height:260px}
+.pp-pan .t p,.pp-pan:not(.on) .t p{opacity:.9;max-height:120px}
+.pp-pan:not(.on) .t b{font-size:24px}
+.pp-feats{grid-template-columns:1fr}
+.pp-uses{grid-template-columns:1fr 1fr}
+.pp-vals{grid-template-columns:1fr}
+.pp-sec{padding:0 2px}
+}
+@media (prefers-reduced-motion: reduce){.pp-prod,.pp-strip div{animation:none}}
+</style>
+</head>
+<body>
+<div class="page" style="position: relative; overflow-x: clip; box-sizing: border-box; min-height: 100vh; padding: 0 14px 14px; background: #EEF3EC; font-family: 'Inter Tight', system-ui, sans-serif; color: #173B28;">
+  <header style="position: relative; z-index: 20; height: 58px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; max-width: 1280px; height: 100%; margin: 0 auto; padding: 0 20px; box-sizing: border-box;">
+      <a href="./" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #173B28;">
+        <img src="img/vj-logo.webp" alt="" width="48" height="48" style="display: block; width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 2px 8px rgba(23, 59, 40, .18);">
+        <span class="brand-name" style="font-family: 'Newsreader', Georgia, serif; font-optical-sizing: auto; font-weight: 400; font-size: 21px; letter-spacing: -0.01em; white-space: nowrap;">V&amp;J Keepsafe Creations</span>
+      </a>
+      <nav aria-label="Main" class="navlinks" style="display: flex; gap: 28px; font-size: 14px; font-weight: 600;">
+        <a href="./#collections">Collections</a>
+        <a href="./#about">Our story</a>
+        <a href="./#bamboo">Bamboo care</a>
+        <a href="./#contact">Contact</a>
+      </nav>
+      <div class="mbar">
+        <a class="nav-call" href="tel:+918608089797"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>Call us</a>
+        <details class="mnav">
+          <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+          <nav aria-label="Menu" class="mnav-panel">
+            <a href="./#collections">Collections</a>
+            <a href="./#about">Our story</a>
+            <a href="./#bamboo">Bamboo care</a>
+            <a href="./#contact">Contact</a>
+            <a class="mnav-shop" href="https://vjkeepsafecreations.store/" target="_blank" rel="noopener">Shop online <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main class="pp">
+  <section class="pp-hero" aria-labelledby="pp-title">
+    <p class="k">Bamboo oral care</p>
+    <h1 id="pp-title">Personalized Bamboo Tongue Cleaner</h1>
+    <p class="lede">An everyday oral-care essential, turned into a meaningful extension of your dental practice.</p>
+    <div class="pp-cta">
+      <a class="pp-btn" href="https://wa.me/918608089797?text=Hi!%20I%27d%20like%20a%20quote%20for%20personalized%20bamboo%20tongue%20cleaners" target="_blank" rel="noopener">Try it now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+      <a class="pp-btn ghost" href="bamboo-toothbrush.html">See the bamboo toothbrush</a>
+    </div>
+    <img class="pp-prod" src="img/tongue.webp" alt="Personalized bamboo tongue cleaner" width="1000" height="246" decoding="async">
+  </section>
+  <div class="pp-strip" aria-hidden="true"><div><span>100% NATURAL BAMBOO</span><span>&#10022;</span><span>SMOOTH &amp; SAFE</span><span>&#10022;</span><span>FRESHER BREATH</span><span>&#10022;</span><span>ERGONOMIC &amp; LIGHT</span><span>&#10022;</span><span>ZERO WASTE</span><span>&#10022;</span><span>BULK &amp; CUSTOM ORDERS</span><span>&#10022;</span><span>GIFTS THAT SPEAK LOVE</span><span>&#10022;</span><span>100% NATURAL BAMBOO</span><span>&#10022;</span><span>SMOOTH &amp; SAFE</span><span>&#10022;</span><span>FRESHER BREATH</span><span>&#10022;</span><span>ERGONOMIC &amp; LIGHT</span><span>&#10022;</span><span>ZERO WASTE</span><span>&#10022;</span><span>BULK &amp; CUSTOM ORDERS</span><span>&#10022;</span><span>GIFTS THAT SPEAK LOVE</span><span>&#10022;</span></div></div>
+
+  <section class="pp-sec" aria-labelledby="mk-title">
+    <p class="k">Mockups</p>
+    <h2 id="mk-title">Your clinic, in everyday hands</h2>
+    <p class="sub">Hover or tap a panel to open it. Every mockup is customizable with your clinic&#8217;s identity.</p>
+    <div class="pp-acc"><div class="pp-pan on" tabindex="0" role="button" aria-expanded="true"><img src="img/dental/mockup-tc-engrave.webp" alt="Bamboo tongue cleaner engraved with a clinic name and leaf logo" width="1200" height="912" loading="lazy" decoding="async"><span class="n">01</span><div class="t"><small>ENGRAVING</small><b>Engraved on bamboo</b><p>Your clinic name and a line of your own, engraved along the handle: clean, permanent, quietly premium.</p></div></div><div class="pp-pan" tabindex="0" role="button" aria-expanded="false"><img src="img/dental/mockup-tc-sleeve.webp" alt="Kraft sleeve packaging for a bamboo tongue cleaner with clinic branding" width="1200" height="912" loading="lazy" decoding="async"><span class="n">02</span><div class="t"><small>PACKAGING</small><b>Branded kraft sleeve</b><p>Individually sleeved and print-ready with your logo and care claims, so it is hand-over ready.</p></div></div><div class="pp-pan" tabindex="0" role="button" aria-expanded="false"><img src="img/dental/mockup-tc-pack.webp" alt="Flat lay of a post-treatment oral care pack with tongue cleaner and aftercare card" width="1200" height="912" loading="lazy" decoding="async"><span class="n">03</span><div class="t"><small>CARE PACK</small><b>Post-treatment care pack</b><p>Bundle it with a toothbrush and an aftercare card: the follow-up your patients actually keep.</p></div></div><div class="pp-pan" tabindex="0" role="button" aria-expanded="false"><img src="img/dental/mockup-tc-shelf.webp" alt="Bamboo tongue cleaner in a ceramic cup on a minimal bathroom shelf" width="1200" height="912" loading="lazy" decoding="async"><span class="n">04</span><div class="t"><small>AT HOME</small><b>Lives on their shelf</b><p>Beautiful enough to stay out on the counter, which means your name stays in view every morning.</p></div></div><div class="pp-pan" tabindex="0" role="button" aria-expanded="false"><img src="img/dental/mockup-tc-bulk.webp" alt="Stack of branded kraft boxes of bamboo tongue cleaners tied with twine" width="1200" height="912" loading="lazy" decoding="async"><span class="n">05</span><div class="t"><small>BULK</small><b>Bulk &amp; gifting batches</b><p>From small clinic batches to camp-scale volumes, packed and tied for easy distribution.</p></div></div></div>
+  </section>
+
+  <section class="pp-sec" aria-labelledby="what-title">
+    <p class="k">What is it?</p>
+    <h2 id="what-title">Created with dental professionals in mind</h2>
+    <div class="pp-what">
+      <blockquote class="pp-quote" style="--img:url(img/dental/dental-tongue-detail.webp)">&#8220;As a dentist, I&#8217;ve always believed that the products we recommend or give to our patients should reflect the same care and thoughtfulness that we put into their treatment. Our bamboo tongue cleaner is created with dental professionals and their patients in mind.&#8221;<cite>V&amp;J Keepsafe Creations</cite></blockquote>
+      <div class="pp-feats"><div class="pp-feat"><i aria-hidden="true">&#128069;</i><b>Bamboo tongue cleaner</b><p>Smooth, durable bamboo with a gentle cleaning edge: a plastic-free upgrade to a daily habit.</p></div><div class="pp-feat"><i aria-hidden="true">&#9997;&#65039;</i><b>Fully personalized</b><p>Clinic name, logo, doctor’s name or a special message, engraved with care.</p></div><div class="pp-feat"><i aria-hidden="true">&#128230;</i><b>Eco-friendly packaging</b><p>Individually packed in recyclable sleeves, ready to hand over or gift.</p></div><div class="pp-feat"><i aria-hidden="true">&#127807;</i><b>Naturally biodegradable</b><p>Bamboo is fast-growing and compostable, so your gesture is kind to the planet too.</p></div><div class="pp-feat"><i aria-hidden="true">&#129463;</i><b>At home in your clinic</b><p>Sits beautifully on your reception counter, in welcome kits and patient care packs.</p></div><div class="pp-feat"><i aria-hidden="true">&#10084;&#65039;</i><b>A reminder of your care</b><p>Patients carry a little piece of your clinic’s thoughtfulness home.</p></div></div>
+    </div>
+  </section>
+
+  <section class="pp-sec" aria-labelledby="use-title">
+    <p class="k">In action</p>
+    <h2 id="use-title">Where it fits in your practice</h2>
+    <div class="pp-uses"><span>Patient care kits</span><span>Welcome kits</span><span>Post-treatment kits</span><span>Dental camps</span><span>Clinic gifting</span><span>Promotional drives</span></div>
+    <div class="pp-vals"><div><i aria-hidden="true">&#127793;</i>Thoughtful for your patients</div><div><i aria-hidden="true">&#127757;</i>Conscious of our planet</div><div><i aria-hidden="true">&#129463;</i>Created with a dentist&#8217;s perspective</div></div>
+  </section>
+
+  <section class="pp-end" aria-labelledby="end-title">
+    <p class="k">Gifts that speak love</p>
+    <h2 id="end-title">Because sometimes, the smallest gesture leaves the biggest impression.</h2>
+    <p>Bulk &amp; customized orders welcome.</p>
+    <a class="pp-btn" href="https://wa.me/918608089797?text=Hi!%20I%27d%20like%20a%20quote%20for%20personalized%20bamboo%20tongue%20cleaners" target="_blank" rel="noopener">Request a quote <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+  </section>
+  </main>
+  <footer class="ft" id="contact">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="lg" href="https://vjkeepsafecreations.store/" target="_blank" rel="noopener"><img src="img/vj-logo.webp" alt="" width="48" height="53" loading="lazy">V&amp;J Keepsafe Creations</a>
+        <p>Gifts that speak love. Handcrafted, customised keepsakes for weddings, baby showers, birthdays and religious celebrations.</p>
+        <a class="ft-made" href="https://www.jittersystem.com/" target="_blank" rel="noopener"><i></i>Made by JitterSystem</a>
+      </div>
+      <nav aria-label="Quick links"><h4>Quick links</h4><ul>
+        <li><a href="./#about">About us</a></li>
+        <li><a href="./#collections">Collections</a></li>
+        <li><a href="./#about">How to order</a></li>
+        <li><a href="./#about">Testimonials</a></li>
+        <li><a href="./#contact">Contact</a></li>
+      </ul></nav>
+      <nav aria-label="Bamboo oral care"><h4>Bamboo oral care</h4><ul>
+        <li><a href="bamboo-toothbrush.html">Bamboo toothbrush</a></li>
+        <li><a href="bamboo-tongue-cleaner.html">Bamboo tongue cleaner</a></li>
+        <li><a href="./#collections">Dental gifts &amp; souvenirs</a></li>
+      </ul></nav>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="tel:+918608089797">+91 86080 89797</a></li>
+        <li><a href="mailto:vjkeepsafecreations@gmail.com">vjkeepsafecreations@gmail.com</a></li>
+        <li><a href="https://instagram.com/vjkeepsafecreations" target="_blank" rel="noopener">Instagram &#183; @vjkeepsafecreations</a></li>
+        <li><a href="https://wa.me/918608089797?text=Hi!%20I%27m%20interested%20in%20your%20creations" target="_blank" rel="noopener">WhatsApp us</a></li>
+      </ul></div>
+    </div>
+    <div class="ft-bar"><span>&#169; 2026 V&amp;J Keepsafe Creations. All rights reserved.</span><span>Handcrafted. Heartmade. Memorable.</span></div>
+    <div class="ft-art" aria-hidden="true"><b>Keepsafe</b><img src="img/meadow.webp" alt="" width="1800" height="300" loading="lazy" decoding="async"></div>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('.mnav-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});
+var pans=document.querySelectorAll('.pp-pan');
+pans.forEach(function(p){function on(){pans.forEach(function(q){q.classList.toggle('on',q===p);q.setAttribute('aria-expanded',q===p);});}
+p.addEventListener('mouseenter',on);p.addEventListener('click',on);p.addEventListener('focus',on);});
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+var els=document.querySelectorAll('.pp-sec>*,.pp-feat,.pp-vals>div,.pp-uses>span,.pp-end>*');
+els.forEach(function(e){e.classList.add('rv');});document.documentElement.classList.add('rv-on');
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){io.observe(e);});}
+</script>
+</body>
+</html>
