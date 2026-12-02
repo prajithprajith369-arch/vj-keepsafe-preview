@@ -56,7 +56,7 @@ a{color:#173B28}a:hover{color:#2E6043}
 .pc-head{position:absolute;z-index:3;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:0 clamp(20px,3vw,44px);box-sizing:border-box;pointer-events:none}
 .pc-more{position:absolute;right:clamp(20px,3vw,44px);bottom:0;pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:#F6F3E8;color:#173B28;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 10px 24px -12px rgba(23,20,40,.6);transition:transform .2s}
 .pc-more:hover{transform:translateY(-2px);color:#173B28}
-@media (max-width:640px){.eve{height:440px!important}.rv-stage{--r:420px;--ch:236px;--cy:38px;height:440px!important}.rv-ring{width:170px;height:236px}.pc{padding:22px 18px 14px;gap:6px;border-radius:18px}.pc img{border-radius:12px;border-width:2px}.pc b{font-size:14px}.pc .price{font-size:12px;padding:4px 10px}.pc-title{max-width:62%!important}.pc-title p{font-size:10px!important;margin-bottom:6px!important}.pc-title h2{font-size:22px!important;line-height:1.05!important}.rv-stage{--cy:64px}.pc-head{height:382px!important}.rv-nav{top:20px}}
+@media (max-width:640px){.eve{height:440px!important}.rv-stage{--r:490px;--ch:278px;--cy:38px;height:440px!important}.rv-ring{width:200px;height:278px}.pc{padding:22px 18px 14px;gap:6px;border-radius:18px}.pc img{border-radius:12px;border-width:2px}.pc b{font-size:14px}.pc .price{font-size:12px;padding:4px 10px}.pc-title{max-width:62%!important}.pc-title p{font-size:10px!important;margin-bottom:6px!important}.pc-title h2{font-size:24px!important;line-height:1.05!important}.pc-title{text-shadow:0 2px 14px rgba(28,16,60,.7),0 1px 3px rgba(28,16,60,.6)}.pc-title p{opacity:1!important}.rv-stage{--cy:14px}.pc-head{height:424px!important}.rv-nav{top:20px}}
 .mq{display:flex;width:max-content;will-change:transform}
 /* --mh: meadow height; the solid grass line sits 31.7% down the meadow image, placed just over the bottom of the stump */
 .tw{--mh:max(260px, calc((100vw - 28px) / 6));--mb:calc(0.683 * var(--mh) - 20px);margin-bottom:var(--mb)}
@@ -175,7 +175,7 @@ a{color:#173B28}a:hover{color:#2E6043}
 .nav-shop{display:inline-flex;align-items:center;gap:8px;padding:5px 5px 5px 14px;border-radius:999px;background:#173B28;color:#F6F3E8;font-size:13.5px;font-weight:700;text-decoration:none}
 .nav-shop span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#F6F3E8;color:#173B28}
 .copy{padding-top:max(150px,19vh)!important}
-.bento{margin-top:-90px;padding:0 2px}
+.bento{margin-top:32vh;padding:0 2px}
 .bg-grid{grid-template-columns:1fr 1fr;gap:10px}
 .bx{padding:18px 16px 16px;border-radius:22px}
 .bx h3{font-size:22px}
@@ -229,8 +229,13 @@ a{color:#173B28}a:hover{color:#2E6043}
 .ft-art img{height:30%}
 }
 @media (max-width:640px) and (max-height:700px){.copy{padding-top:140px!important}}
+/* pixel clouds drifting left to right along the bottom of the phone hero: one layer behind the tree, one in front */
+.clouds{display:none}
+@media (max-width:640px){.clouds{display:block;position:absolute;left:0;right:0;top:calc(0.239 * min(1060px, 128vw) - 170px);height:170px;overflow:hidden;border-radius:0 0 28px 28px;pointer-events:none}.clouds.back{z-index:1}.clouds.front{z-index:2}.clouds i{position:absolute;left:0;bottom:-6px;background:url(img/clouds.webp) repeat-x left bottom;image-rendering:pixelated;will-change:transform;animation:cloudDrift linear infinite}.clouds.back i{--tw:585px;width:1755px;height:104px;background-size:585px 104px;opacity:.95;animation-duration:70s}.clouds.front i{--tw:360px;width:1440px;height:64px;bottom:-10px;background-size:360px 64px;animation-duration:38s}}
+@keyframes cloudDrift{from{transform:translateX(calc(-1 * var(--tw)))}to{transform:translateX(0)}}
+@media (prefers-reduced-motion: reduce){.clouds i{animation:none}}
 @media (max-width:640px){.t-horse,.t-gift{display:none!important}.hero{height:calc(100vh - 58px)!important;height:calc(100svh - 58px)!important}.tw{padding-bottom:60px}.tree{margin-top:-60px!important}.meadow{bottom:calc(-1 * var(--mb) + 60px)}}
-@media (max-width:640px){.hero-ctas{flex-wrap:nowrap!important;gap:8px!important}.hero-ctas .btn{padding:0 16px!important;font-size:13.5px!important;white-space:nowrap}.bx-about p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.bx-vals p{display:none}.bx-vals b{font-size:15px;margin:6px 0 0}.bx-steps li{padding:10px}.bx-steps li span:first-child{font-size:17px;margin-bottom:4px}.bx-coll .chips{grid-template-rows:auto}}
+@media (max-width:640px){.bx-about p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.bx-vals,.bx-quote{display:none!important}.bx-about p{opacity:1;font-size:14px}.bx-vals b{font-size:15px;margin:6px 0 0}.bx-steps li{padding:10px}.bx-steps li span:first-child{font-size:17px;margin-bottom:4px}.bx-coll .chips{grid-template-rows:auto}}
 .rv-on .rv{transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv-on .rv:not(.in){opacity:0;transform:translateY(28px)}
 @media (prefers-reduced-motion: reduce){.toy,.inl,.flock,.bird path{animation:none!important}.rv-ring{animation:none;transform:translateZ(calc(-1 * var(--r))) rotateX(-7deg)}}
@@ -449,7 +454,9 @@ a{color:#173B28}a:hover{color:#2E6043}
         </figure>
       </div>
     </div>
+    <div class="clouds back" aria-hidden="true"><i></i></div>
     <img src="img/tree-final.webp" class="tree" alt="" width="1024" height="1536" decoding="async" style="position: relative; z-index: 1; display: block; flex-shrink: 0; width: 1060px; max-width: 128vw; height: auto; filter: drop-shadow(0 0 28px rgba(255, 214, 110, .3));">
+    <div class="clouds front" aria-hidden="true"><i></i></div>
     <div class="meadow" aria-hidden="true"><img src="img/meadow.webp" alt="" width="1800" height="300" loading="lazy" decoding="async"></div>
   </div>
   <!-- Bento: rises over the tree stump on the night sky -->
