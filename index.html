@@ -60,20 +60,21 @@ a{color:#173B28}a:hover{color:#2E6043}
 .mq{display:flex;width:max-content;will-change:transform}
 /* --mh: meadow height; the solid grass line sits 31.7% down the meadow image, placed just over the bottom of the stump */
 .tw{--mh:max(260px, calc((100vw - 28px) / 6));--mb:calc(0.683 * var(--mh) - 20px);margin-bottom:var(--mb)}
-.night{position:absolute;z-index:0;left:0;right:0;bottom:calc(-1 * var(--mb));border-radius:0 0 28px 28px;overflow:hidden;image-rendering:pixelated;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 170px);mask-image:linear-gradient(to bottom,transparent,#000 170px)}
-.tree,.meadow{will-change:transform}
-.ground{position:absolute;z-index:2;left:0;right:0;top:calc(100% + var(--mb));height:260px;background:linear-gradient(#0A2407,rgba(10,36,7,0));opacity:0;pointer-events:none;will-change:transform}
+.night{position:absolute;z-index:0;left:0;right:0;bottom:calc(-1 * var(--mb));border-radius:0 0 28px 28px;overflow:clip;background:#0B1440}
+.night .nw{position:absolute;left:0;right:0;top:-100vh;bottom:0;display:flex;flex-direction:column;justify-content:flex-end}
+.night .np{position:sticky;bottom:0;flex:none;height:100vh;background:#0B1440 url(img/sky-night-pixel.webp) center bottom/cover no-repeat;image-rendering:pixelated}
+.night::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:170px;background:linear-gradient(#EEF3EC,rgba(238,243,236,0));pointer-events:none}
 .ns{position:relative;z-index:4;min-height:85vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16vh 24px 14vh;color:#F6F3E8;text-shadow:0 2px 18px rgba(6,10,40,.55)}
 .ns-eb{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
 .ns h2{margin:0 0 18px;max-width:14ch;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.02em}
 .ns-lede{margin:0 0 30px;max-width:520px;font-size:17px;line-height:1.55;opacity:.88}
 .ns-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:12px;min-height:62px;padding:0 16px 0 34px;border-radius:999px;color:#fff;font-weight:600;font-size:16.5px;letter-spacing:.01em;text-decoration:none;text-shadow:0 1px 10px rgba(4,10,30,.55);border:1.5px solid transparent;background:linear-gradient(#0E1A2E,#0E1A2E) padding-box,linear-gradient(115deg,#8FF5CF,#F6F3E8 35%,#FF9AAE 65%,#8FF5CF) border-box;box-shadow:0 18px 40px -16px rgba(0,0,0,.75),0 0 36px -8px rgba(143,245,207,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.ns-btn .mg{position:absolute;inset:0;z-index:-1;filter:blur(16px);border-radius:inherit}
-.ns-btn .mg i{position:absolute;width:58%;height:140%;border-radius:50%;opacity:.9;animation:mgd 9s ease-in-out infinite alternate}
+.ns-btn .mg{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden}
+.ns-btn .mg i{position:absolute;width:58%;height:140%;border-radius:50%;opacity:.9;filter:blur(16px);will-change:transform;animation:mgd 9s ease-in-out infinite alternate}
 .ns-btn .mg i:nth-child(1){left:-14%;top:-40%;background:#1E9E6A}
 .ns-btn .mg i:nth-child(2){left:28%;top:10%;background:#C8344A;animation-duration:11s;animation-delay:-4s}
 .ns-btn .mg i:nth-child(3){left:62%;top:-50%;background:#3ED2C2;animation-duration:13s;animation-delay:-8s}
-.ns-btn .mg::after{content:"";position:absolute;left:28%;right:28%;bottom:-55%;height:80%;border-radius:50%;background:rgba(255,255,255,.7);animation:mgp 4.5s ease-in-out infinite}
+.ns-btn .mg::after{content:"";position:absolute;left:28%;right:28%;bottom:-55%;height:80%;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(16px);will-change:transform,opacity;animation:mgp 4.5s ease-in-out infinite}
 .ns-btn::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .ns-btn>span:not(.mg){position:relative;z-index:1}
 .ns-btn .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#F6F3E8;color:#173B28;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -89,8 +90,8 @@ a{color:#173B28}a:hover{color:#2E6043}
 @media (prefers-reduced-motion: reduce){.ns-btn .mg i,.ns-btn .mg::after{animation:none!important}}
 .meadow{position:absolute;z-index:2;left:0;right:0;bottom:calc(-1 * var(--mb));height:var(--mh);border-radius:0 0 28px 28px;overflow:hidden;pointer-events:none;display:flex;justify-content:center}
 .meadow img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-@media (max-width:640px){.night{top:calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px + 440px + 10px)!important;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 50px);mask-image:linear-gradient(to bottom,transparent,#000 50px)}.tw{--mh:150px;--mb:calc(0.683 * var(--mh) - 9px)}}
-.bento{position:relative;z-index:4;margin-top:-62vh;padding:0 clamp(10px,3vw,48px)}
+@media (max-width:640px){.night{top:calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px + 440px + 10px)!important}.night::after{height:50px}.tw{--mh:150px;--mb:calc(0.683 * var(--mh) - 9px)}}
+.bento{--mh:max(260px, calc((100vw - 28px) / 6));position:relative;z-index:4;margin-top:calc(-1 * var(--mh) - 40px);padding:0 clamp(10px,3vw,48px)}
 .bg-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:14px}
 .bx{border-radius:26px;padding:26px 26px 24px;background:#F6F3E8;color:#173B28;box-shadow:0 30px 60px -30px rgba(4,8,30,.75);position:relative;overflow:hidden;display:flex;flex-direction:column}
 .bx h3{margin:0 0 10px;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1.05;letter-spacing:-.015em}
@@ -127,7 +128,7 @@ a{color:#173B28}a:hover{color:#2E6043}
 .bx-contact p{opacity:.8;font-size:14px}
 .bx-contact h3{margin-top:auto}
 @media (max-width:980px){.bg-grid{grid-template-columns:repeat(2,1fr)}.bx-about,.bx-coll,.bx-vals{grid-column:span 2}.bx-about{grid-row:auto}.bx-steps{grid-row:span 2}}
-@media (max-width:640px){.bento{margin-top:-46vh}.bg-grid{grid-template-columns:1fr}.bx-about,.bx-coll,.bx-vals,.bx-steps{grid-column:auto;grid-row:auto}.bx-vals{flex-direction:column;gap:14px}.bx{padding:22px 20px}}
+@media (max-width:640px){.bg-grid{grid-template-columns:1fr}.bx-about,.bx-coll,.bx-vals,.bx-steps{grid-column:auto;grid-row:auto}.bx-vals{flex-direction:column;gap:14px}.bx{padding:22px 20px}}
 .clash{position:relative;margin:clamp(72px,10vw,140px) auto 0;max-width:1240px;text-align:center;padding:0 12px}
 .clash .k{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8A2839}
 .clash h2{margin:0 auto 14px;max-width:16ch;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,4.8vw,70px);line-height:1;letter-spacing:-.02em}
@@ -173,7 +174,7 @@ a{color:#173B28}a:hover{color:#2E6043}
 .nav-shop{display:inline-flex;align-items:center;gap:8px;padding:5px 5px 5px 14px;border-radius:999px;background:#173B28;color:#F6F3E8;font-size:13.5px;font-weight:700;text-decoration:none}
 .nav-shop span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#F6F3E8;color:#173B28}
 .copy{padding-top:max(150px,19vh)!important}
-.bento{margin-top:-40vh;padding:0 2px}
+.bento{--mh:150px;margin-top:calc(-1 * var(--mh) - 24px);padding:0 2px}
 .bg-grid{grid-template-columns:1fr 1fr;gap:10px}
 .bx{padding:18px 16px 16px;border-radius:22px}
 .bx h3{font-size:22px}
@@ -318,7 +319,7 @@ a{color:#173B28}a:hover{color:#2E6043}
     </div>
     <div style="position: absolute; z-index: 0; left: 0; right: 0; top: calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px); height: calc(0.811 * min(1060px, 128vw) - clamp(72px, 10.5vw, 128px) - 8px); border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px rgba(23, 59, 40, .06), 0 10px 30px rgba(23, 59, 40, .14), 0 2px 6px rgba(23, 59, 40, .08); background: #4A3F6B url(img/sky-evening-pixel.webp) center bottom / cover no-repeat; image-rendering: pixelated;" data-birds="" class="eve"><div class="flock" aria-hidden="true" style="animation-delay: 0s; animation-duration: 26s;"><svg class="bird" viewBox="0 0 20 8" style="left: 80px; top: 30px; --w: 19px; --f: 0.5s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 63px; top: 44px; --w: 17.8px; --f: 0.57s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.09s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 105px; top: 48px; --w: 17.2px; --f: 0.54s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.07s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 32px; top: 60px; --w: 17.5px; --f: 0.58s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.31s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 114px; top: 57px; --w: 15.7px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.12s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 29px; top: 69px; --w: 15.6px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.12s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 143px; top: 65px; --w: 14.6px; --f: 0.58s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.2s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -11px; top: 81px; --w: 14.7px; --f: 0.55s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.01s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 165px; top: 83px; --w: 14.9px; --f: 0.53s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.48s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -44px; top: 88px; --w: 13.9px; --f: 0.46s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.19s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 197px; top: 97px; --w: 13.1px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.34s;"></path></svg></div><div class="flock" aria-hidden="true" style="animation-delay: 3.5s; animation-duration: 30s;"><svg class="bird" viewBox="0 0 20 8" style="left: 40px; top: 90px; --w: 15px; --f: 0.5s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 17px; top: 102px; --w: 12.8px; --f: 0.53s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.46s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 58px; top: 98px; --w: 12.9px; --f: 0.61s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.09s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -5px; top: 119px; --w: 12.0px; --f: 0.6s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.07s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 88px; top: 112px; --w: 12.4px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.13s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -32px; top: 121px; --w: 10.8px; --f: 0.65s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.3s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 103px; top: 121px; --w: 10.8px; --f: 0.5s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.39s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -40px; top: 143px; --w: 9.3px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.32s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 113px; top: 143px; --w: 10.1px; --f: 0.64s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.24s;"></path></svg></div><div class="flock" aria-hidden="true" style="animation-delay: 7s; animation-duration: 28s;"><svg class="bird" viewBox="0 0 20 8" style="left: 140px; top: 50px; --w: 17px; --f: 0.5s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 116px; top: 62px; --w: 16.1px; --f: 0.51s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.11s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 161px; top: 60px; --w: 16.3px; --f: 0.64s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.1s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 101px; top: 77px; --w: 14.4px; --f: 0.47s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.02s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 179px; top: 77px; --w: 14.4px; --f: 0.63s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.25s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 72px; top: 81px; --w: 12.9px; --f: 0.56s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.43s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 203px; top: 87px; --w: 14.2px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.01s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 62px; top: 104px; --w: 11.3px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.18s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 226px; top: 93px; --w: 11.5px; --f: 0.54s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.17s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 29px; top: 123px; --w: 11.2px; --f: 0.63s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.24s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 240px; top: 102px; --w: 11.2px; --f: 0.46s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.03s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 21px; top: 119px; --w: 9px; --f: 0.56s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.37s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 276px; top: 127px; --w: 9px; --f: 0.54s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.04s;"></path></svg></div><div class="flock" aria-hidden="true" style="animation-delay: 11s; animation-duration: 34s;"><svg class="bird" viewBox="0 0 20 8" style="left: 60px; top: 130px; --w: 13px; --f: 0.5s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 38px; top: 144px; --w: 11.8px; --f: 0.45s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.33s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 77px; top: 142px; --w: 11.0px; --f: 0.58s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.5s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 19px; top: 160px; --w: 11.0px; --f: 0.54s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.23s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 101px; top: 163px; --w: 10.6px; --f: 0.51s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.04s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 5px; top: 163px; --w: 10.0px; --f: 0.58s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.24s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 115px; top: 167px; --w: 9.8px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.08s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -17px; top: 184px; --w: 9px; --f: 0.58s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.1s;"></path></svg></div></div>
     <!-- Night meadow: aurora sky fades in under the evening card; the tree stands on a meadow layer drawn in front of its trunk -->
-    <div class="night" aria-hidden="true" style="top: calc(1.05 * min(1060px, 128vw) + 12px); background: #0B1440 url(img/sky-night-pixel.webp) center 30% / cover no-repeat;"></div>
+    <div class="night" aria-hidden="true" style="top: calc(1.05 * min(1060px, 128vw) + 12px);"><div class="nw"><div class="np"></div></div></div>
         <!-- Products from the catalog on a 3D ring over the evening sky; cards swing toward the screen and back -->
     <div class="pc-head" style="top: calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px + 30px); height: calc(calc(0.811 * min(1060px, 128vw) - clamp(72px, 10.5vw, 128px) - 8px) - 58px);">
       <div class="pc-title" style="max-width: min(470px, 36%);">
@@ -445,7 +446,6 @@ a{color:#173B28}a:hover{color:#2E6043}
     </div>
     <img src="img/tree-final.webp" class="tree" alt="" width="1024" height="1536" decoding="async" style="position: relative; z-index: 1; display: block; flex-shrink: 0; width: 1060px; max-width: 128vw; height: auto; filter: drop-shadow(0 0 28px rgba(255, 214, 110, .3));">
     <div class="meadow" aria-hidden="true"><img src="img/meadow.webp" alt="" width="1800" height="300" loading="lazy" decoding="async"></div>
-    <div class="ground" aria-hidden="true"></div>
   </div>
   <!-- Bento: rises over the tree stump on the night sky -->
   <section class="bento" aria-label="About V&amp;J Keepsafe Creations">
@@ -693,9 +693,9 @@ class Component extends DCLogic {
     layout();
     let prev = performance.now(), acc = 0;
     let heroOn = true;
-    if ('IntersectionObserver' in window) { this._heroIO = new IntersectionObserver((en) => { heroOn = en[0].isIntersecting; }); this._heroIO.observe(sec); }
+    if ('IntersectionObserver' in window) { this._heroIO = new IntersectionObserver((en) => { const was = heroOn; heroOn = en[0].isIntersecting; if (heroOn && !was) { prev = performance.now(); this._raf = requestAnimationFrame(loop); } }); this._heroIO.observe(sec); }
     const loop = (now) => {
-      if (!heroOn) { prev = now; this._raf = requestAnimationFrame(loop); return; }
+      if (!heroOn) return;
       if (sec.clientWidth !== W) layout();
       acc += Math.min(50, now - prev); prev = now;
       while (acc >= 1000 / 60) { step(now); acc -= 1000 / 60; }
@@ -820,58 +820,21 @@ class Component extends DCLogic {
     this._ringOff = () => { clearTimeout(timer); off.forEach((f) => f()); };
   }
   startNight() {
-    // scroll scene: as the bottom of the tree comes on screen the night sky grows straight up behind it
-    // (same width, same picture, nothing zooms), covering the evening card until it fills the screen;
-    // the tree and meadow are held at the bottom of the screen while it finishes
+    // the night sky reaches from below the evening card to the end of the "made to order" section;
+    // its picture is pinned with position:sticky, so scrolling needs no script at all
     const tw = document.querySelector('.tw');
-    const night = tw && tw.querySelector('.night'), tree = tw && tw.querySelector('.tree'), meadow = tw && tw.querySelector('.meadow'), eve = tw && tw.querySelector('.eve');
-    if (!night || !tree || !meadow || !eve) return;
-    const ground = tw.querySelector('.ground'), ns = document.querySelector('.ns');
-    const base = night.getAttribute('style');
-    const SKY = 192 / 128;                                         // night sky picture aspect
-    const out = (t) => 1 - (1 - t) * (1 - t);                      // fast start, gentle finish
-    let D = 0, wasOn = false;
-    const size = () => { D = Math.round(window.innerHeight * 0.85); tw.style.marginBottom = 'calc(var(--mb) + ' + D + 'px)'; };
-    const frame = () => {
-      const vh = window.innerHeight, vTop = -tw.getBoundingClientRect().top;
-      const Nb = meadow.offsetTop + meadow.offsetHeight;          // natural bottom of the scene
-      const Nt = eve.offsetTop + eve.offsetHeight + 12;            // natural top of the night sky
-      const k = Math.min(D, Math.max(0, vTop + vh - Nb));          // how far the scene is held
-      const tf = k ? 'translateY(' + k.toFixed(1) + 'px)' : '';
-      tree.style.transform = tf; meadow.style.transform = tf;
-      if (ground) { ground.style.transform = tf; ground.style.opacity = k ? '1' : '0'; }
-      meadow.style.borderRadius = k ? '0' : '';
-      // one fixed picture size, anchored to the bottom: growing taller only reveals more sky above
-      const w = night.offsetWidth, h = Math.max(vh, Nb - Nt);
-      const bw = Math.max(w, h * SKY), bh = bw / SKY;
-      const bg = bw.toFixed(0) + 'px max(' + bh.toFixed(0) + 'px, 100%)';   // never leaves a flat band above the picture
-      // starts rising the moment its top edge comes up from the bottom of the screen; full screen a third of the way into the hold
-      const from = Nt - vh, to = Nb - vh + D * 0.35;
-      const p = Math.min(1, Math.max(0, (vTop - from) / (to - from)));
-      const st = night.style;
-      if (!p) {
-        if (wasOn) { night.setAttribute('style', base); wasOn = false; }
-        st.backgroundSize = bg; st.backgroundPosition = 'center bottom';
-        return;
-      }
-      wasOn = true;
-      const e = out(p);
-      let bottom = Nb + k;
-      if (k >= D && ns) bottom = Math.max(bottom, Math.min(vTop + vh, ns.getBoundingClientRect().bottom + vTop));
-      const top = Nt + (vTop - Nt) * e;
-      const fade = 170 * (1 - e);
-      st.setProperty('top', top.toFixed(1) + 'px', 'important');
-      st.bottom = 'auto'; st.height = Math.max(0, bottom - top).toFixed(1) + 'px';
-      st.backgroundSize = bg; st.backgroundPosition = 'center bottom';
-      const mask = 'linear-gradient(to bottom,transparent,#000 ' + fade.toFixed(0) + 'px)';
-      st.webkitMaskImage = mask; st.maskImage = mask;
+    const night = tw && tw.querySelector('.night'), ns = document.querySelector('.ns');
+    if (!night || !ns) return;
+    const size = () => {
+      night.style.bottom = '';
+      const nb = night.getBoundingClientRect().bottom, end = ns.getBoundingClientRect().bottom;
+      night.style.bottom = 'calc(-1 * var(--mb) - ' + Math.max(0, end - nb).toFixed(0) + 'px)';
     };
-    const onScroll = () => frame();
-    const onResize = () => { size(); onScroll(); };
-    size(); frame();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    this._nightOff = () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); };
+    size();
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(size) : null;
+    if (ro) { ro.observe(tw); ro.observe(ns); const b = document.querySelector('.bento'); if (b) ro.observe(b); }
+    window.addEventListener('resize', size);
+    this._nightOff = () => { if (ro) ro.disconnect(); window.removeEventListener('resize', size); };
   }
 
   renderVals() {
