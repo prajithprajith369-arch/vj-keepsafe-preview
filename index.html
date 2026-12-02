@@ -292,10 +292,9 @@ class Component extends DCLogic {
   componentWillUnmount() {
     clearTimeout(this._t);
     cancelAnimationFrame(this._raf);
-    cancelAnimationFrame(this._mqRaf);
+    if (this._mqStop) this._mqStop();
     if (this._birdsIO) this._birdsIO.disconnect();
     if (this._heroIO) this._heroIO.disconnect();
-    if (this._mqIO) this._mqIO.disconnect();
     if (this._mqResize) window.removeEventListener('resize', this._mqResize);
     if (this._ringOff) this._ringOff();
     if (this._nightOff) this._nightOff();
@@ -454,26 +453,30 @@ class Component extends DCLogic {
     this._raf = requestAnimationFrame(loop);
   }
   startMarquee() {
-    // both marquee copies (normal + colour-swapped) move from the same clock so they never drift apart
+    // runs on the browser's compositor, so it stays smooth while the page is busy (toys, scroll scene);
+    // both copies (normal + colour-swapped) share one start time, so they never drift apart
     const els = Array.prototype.slice.call(document.querySelectorAll('.mq'));
-    if (!els.length) return;
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t0 = performance.now(), LOOP = 38000;
-    let half = 0, on = true;
-    const measure = () => { half = els[0].scrollWidth / 2; };
-    measure();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    this._mqResize = measure; window.addEventListener('resize', measure);
-    if ('IntersectionObserver' in window) { this._mqIO = new IntersectionObserver((en) => { on = en[0].isIntersecting; }); this._mqIO.observe(els[0].parentElement.parentElement); }
-    const tick = (now) => {
-      if (!on) { this._mqRaf = requestAnimationFrame(tick); return; }
-      const x = reduce ? 0 : -(((now - t0) % LOOP) / LOOP) * half;
-      const tf = 'translateX(' + x.toFixed(2) + 'px)';
-      els.forEach((e) => { e.style.transform = tf; });
-      this._mqRaf = requestAnimationFrame(tick);
+    if (!els.length || !els[0].animate) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const LOOP = 62000;                                            // ms per half; was 38000, now ~60% of the old speed
+    let anims = [];
+    const run = () => {
+      const half = els[0].scrollWidth / 2;
+      if (!half) return;
+      const at = anims.length ? (anims[0].currentTime || 0) : 0;  // keep the position when re-measuring
+      anims.forEach((x) => x.cancel());
+      anims = els.map((e) => e.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(' + (-half) + 'px)' }], { duration: LOOP, iterations: Infinity, easing: 'linear' }));
+      const st = document.timeline.currentTime - (at % LOOP);
+      anims.forEach((x) => { x.startTime = st; });
     };
-    this._mqRaf = requestAnimationFrame(tick);
+    run();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    let rt = 0;
+    this._mqResize = () => { clearTimeout(rt); rt = setTimeout(run, 150); };
+    window.addEventListener('resize', this._mqResize);
+    this._mqStop = () => { clearTimeout(rt); anims.forEach((x) => x.cancel()); };
   }
+
   startBirds() {
     // birds fly across once, the first time the evening sky scrolls into view
     const sky = document.querySelector('[data-birds]');
