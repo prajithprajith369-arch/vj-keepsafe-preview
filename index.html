@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V&amp;J Keepsafe Creations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&amp;family=Inter+Tight:wght@500;600;800&amp;family=Newsreader:opsz,wght@6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#173B28}a:hover{color:#2E6043}
+.page img{image-rendering:auto}
+.copy{pointer-events:none}.copy a{pointer-events:auto}
+.toy{position:absolute;left:0;top:0;height:auto;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;will-change:transform;filter:drop-shadow(0 18px 18px rgba(23,59,40,.18))}
+.toy.far{opacity:.85}
+.toy.held{cursor:grabbing;animation:none!important}
+.inl{display:inline-block;height:.82em;width:auto;vertical-align:-.12em;margin:0 .06em;filter:drop-shadow(0 8px 10px rgba(23,59,40,.22));animation:pop 4s ease-in-out infinite}
+.inl.r{transform:rotate(6deg);animation-delay:-2s}
+@keyframes pop{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.navlinks a{text-decoration:none}
+.btn{transition:transform .2s ease, background-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+@media (max-width: 900px){.hide-md{display:none}}
+@media (max-width: 640px){.hide-sm{display:none}.navlinks{display:none}}
+.flock{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;animation:fly 30s linear 1 both;animation-play-state:paused}
+.birds-go .flock{animation-play-state:running}
+@keyframes fly{0%{transform:translate(105%,105%)}100%{transform:translate(-25%,-35%)}}
+.bird{position:absolute;width:var(--w,16px);height:auto;color:#1E1430;opacity:.9}
+.bird path{transform-origin:50% 60%;animation:flap var(--f,.55s) ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
+.rv-stage{position:absolute;left:0;right:0;z-index:2;--ch:340px;--cy:30px;height:420px;--r:720px;perspective:2200px;perspective-origin:50% 20%;display:flex;justify-content:center;align-items:flex-start;pointer-events:none}
+.rv-ring{position:relative;width:260px;height:340px;transform-style:preserve-3d;transform:translateZ(calc(-1 * var(--r))) rotateX(-7deg);transition:transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:auto;cursor:grab;touch-action:pan-y}
+.rv-ring.dragging{transition:none;cursor:grabbing}
+@keyframes rvSpin{from{transform:translateZ(calc(-1 * var(--r))) rotateX(-7deg) rotateY(0deg)}to{transform:translateZ(calc(-1 * var(--r))) rotateX(-7deg) rotateY(-360deg)}}
+.rc{position:absolute;inset:0;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rc{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.rv-ring.has-open .rc:not(.open){opacity:.25}
+.rc.open .pc{transform:none!important;cursor:default}
+.pc{position:relative;cursor:pointer}
+.pc:focus-visible{outline:3px solid #F6F3E8;outline-offset:3px}
+.pc-x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:#F6F3E8;color:#173B28;display:none;place-items:center;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.rc.open .pc-x{display:grid}
+.pc-x:focus-visible,.rv-btn:focus-visible{outline:3px solid #173B28;outline-offset:2px}
+.rv-nav{position:absolute;right:clamp(20px,3vw,44px);top:-60px;display:flex;gap:10px;pointer-events:auto;z-index:3}
+.rv-btn{width:46px;height:46px;border-radius:50%;border:0;background:#F6F3E8;color:#173B28;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(23,20,40,.6);transition:transform .2s}
+.rv-btn:hover{transform:translateY(-2px)}
+.pc{width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:34px 28px 22px;border-radius:24px;color:#F6F3E8;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 26px 50px -26px rgba(23,20,40,.6);transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
+.rc:hover .pc{transform:translateY(-10px) scale(1.03)}
+.pc img{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:16px;border:3px solid rgba(246,243,232,.92)}
+.pc b{font-size:18px;font-weight:700;line-height:1.15;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pc .price{padding:5px 12px;border-radius:999px;background:#F6F3E8;font-size:14px;font-weight:700}
+.pc-head{position:absolute;z-index:2;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:0 clamp(20px,3vw,44px);box-sizing:border-box;pointer-events:none}
+.pc-more{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:#F6F3E8;color:#173B28;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 10px 24px -12px rgba(23,20,40,.6);transition:transform .2s}
+.pc-more:hover{transform:translateY(-2px);color:#173B28}
+@media (max-width:640px){.eve{height:440px!important}.rv-stage{--r:420px;--ch:236px;--cy:26px;height:290px;top:calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px + 220px - var(--ch) / 2 - var(--cy))!important}.rv-ring{width:170px;height:236px}.pc{padding:22px 18px 14px;gap:6px;border-radius:18px}.pc img{border-radius:12px;border-width:2px}.pc b{font-size:14px}.pc .price{font-size:12px;padding:4px 10px}.pc-title{display:none}.pc-head{top:calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px + 440px - 66px)!important;justify-content:center}}
+.mq{display:flex;width:max-content;will-change:transform}
+@media (prefers-reduced-motion: reduce){.toy,.inl,.flock,.bird path{animation:none!important}.rv-ring{animation:none;transform:translateZ(calc(-1 * var(--r))) rotateX(-7deg)}}
+</style>
+</head>
+<body>
+<div class="page" data-page="" style="position: relative; overflow-x: clip; box-sizing: border-box; min-height: 100vh; padding: 0 14px 96px; background: #EEF3EC; font-family: 'Inter Tight', system-ui, sans-serif; color: #173B28;">
+
+
+  <!-- Header on the plain page background -->
+  <header style="position: relative; z-index: 20; height: 58px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; max-width: 1280px; height: 100%; margin: 0 auto; padding: 0 20px; box-sizing: border-box;">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #173B28;">
+        <img src="img/vj-logo.webp" alt="" width="48" height="48" style="display: block; width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 2px 8px rgba(23, 59, 40, .18);">
+        <span style="font-family: 'Newsreader', Georgia, serif; font-optical-sizing: auto; font-weight: 400; font-size: 21px; letter-spacing: -0.01em; white-space: nowrap;">V&amp;J Keepsafe Creations</span>
+      </a>
+      <nav aria-label="Main" class="navlinks" style="display: flex; gap: 28px; font-size: 14px; font-weight: 600;">
+        <a href="#collections">Collections</a>
+        <a href="#engraving">Engraving</a>
+        <a href="#about">Our story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+<!-- Rounded sky card: hero + the tall tree -->
+<div style="position: relative; z-index: 2; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px rgba(23, 59, 40, .06), 0 10px 30px rgba(23, 59, 40, .14), 0 2px 6px rgba(23, 59, 40, .08); background: #9FDDF2 url(img/sky-pixel.png) center bottom / cover no-repeat; image-rendering: pixelated;">
+<section aria-label="Intro" style="position: relative; overflow: hidden; height: calc(100vh - 230px); min-height: calc(13vh + 415px); box-sizing: border-box;">
+
+
+
+  <!-- Plush toys on rope physics: drag, throw, tap (balloon floats) -->
+  <div data-toys="" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;">
+    <svg width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible;">
+      <g data-rope="moon"><path d="" stroke="#B8946A" stroke-width="2.6" stroke-linecap="round" fill="none"></path><path d="" stroke="#8A6A45" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round" fill="none" opacity=".7"></path></g>
+      <g data-rope="horse"><path d="" stroke="#B8946A" stroke-width="2.6" stroke-linecap="round" fill="none"></path><path d="" stroke="#8A6A45" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round" fill="none" opacity=".7"></path></g>
+      <g data-rope="star"><path d="" stroke="#B8946A" stroke-width="2.6" stroke-linecap="round" fill="none"></path><path d="" stroke="#8A6A45" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round" fill="none" opacity=".7"></path></g>
+      <g data-rope="rattle"><path d="" stroke="#B8946A" stroke-width="2.6" stroke-linecap="round" fill="none"></path><path d="" stroke="#8A6A45" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round" fill="none" opacity=".7"></path></g>
+      <g data-rope="heart"><path d="" stroke="#B8946A" stroke-width="2.6" stroke-linecap="round" fill="none"></path><path d="" stroke="#8A6A45" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round" fill="none" opacity=".7"></path></g>
+      <g data-rope="bear"><path d="" stroke="#B8946A" stroke-width="2.6" stroke-linecap="round" fill="none"></path><path d="" stroke="#8A6A45" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round" fill="none" opacity=".7"></path></g>
+      <g data-rope="gift"><path d="" stroke="#B8946A" stroke-width="2.6" stroke-linecap="round" fill="none"></path><path d="" stroke="#8A6A45" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round" fill="none" opacity=".7"></path></g>
+      <g data-rope="balloon"><path d="" stroke="#B8946A" stroke-width="2.6" stroke-linecap="round" fill="none"></path><path d="" stroke="#8A6A45" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round" fill="none" opacity=".7"></path></g>
+    </svg>
+    <img class="toy t-moon" data-toy="moon" data-mside="left" data-mpos="46%" data-mlen="95" data-side="right" data-pos="2.5%" data-len="170" data-ax="29" data-ay="6" src="img/moon.webp" alt="" width="58" height="88" draggable="false" style="width: 58px;">
+    <img class="toy t-horse" data-toy="horse" data-mside="left" data-mpos="3%" data-mlen="40" data-side="left" data-pos="40px" data-len="470" data-ax="128" data-ay="50" src="img/horse.webp" alt="" width="200" height="211" draggable="false" style="width: 200px;">
+    <img class="toy t-star" data-toy="star" data-mside="left" data-mpos="60%" data-mlen="80" data-side="left" data-pos="15%" data-len="42" data-ax="32" data-ay="6" src="img/star.webp" alt="" width="64" height="79" draggable="false" style="width: 64px;">
+    <img class="toy t-rattle far" data-toy="rattle" data-mside="left" data-mpos="33%" data-mlen="20" data-side="left" data-pos="24%" data-len="22" data-ax="22" data-ay="6" src="img/rattle.webp" alt="" width="44" height="93" draggable="false" style="width: 44px;">
+    <img class="toy t-heart far" data-toy="heart" data-mside="left" data-mpos="71%" data-mlen="95" data-side="right" data-pos="22%" data-len="32" data-ax="28" data-ay="6" src="img/heart.webp" alt="" width="56" height="67" draggable="false" style="width: 56px;">
+    <img class="toy t-bear" data-toy="bear" data-mside="left" data-mpos="44%" data-mlen="25" data-side="right" data-pos="12%" data-len="40" data-ax="41" data-ay="6" src="img/bear.webp" alt="" width="84" height="120" draggable="false" style="width: 84px;">
+    <img class="toy t-gift" data-toy="gift" data-mside="right" data-mpos="1%" data-mlen="30" data-side="right" data-pos="79px" data-len="390" data-ax="76" data-ay="7" src="img/gift-plush.webp" alt="" width="150" height="189" draggable="false" style="width: 150px;">
+    <img class="toy t-balloon" data-toy="balloon" data-mside="left" data-mpos="31%" data-mlen="88" data-side="left" data-pos="2.5%" data-len="75" data-ax="32" data-ay="6" src="img/balloon.webp" alt="" width="64" height="152" draggable="false" style="width: 64px;">
+  <div class="copy" style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 13vh 16px 0; max-width: 900px; margin: 0 auto">
+    <p style="margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #2E6043;">Handcrafted &amp; personalised gifts</p>
+    <h1 style="margin: 0; display: flex; flex-direction: column; align-items: center; line-height: .9;">
+      <span style="font-weight: 800; font-size: clamp(40px, 5.6vw, 82px); letter-spacing: -0.035em; color: #173B28;">Made <img class="inl" src="img/gift-icon-soft.webp" alt="" width="96" height="97" style="transform: rotate(-6deg);"> <span style="color: #8A2839;">by hand</span></span>
+      <span style="font-family: 'Newsreader', Georgia, serif; font-optical-sizing: auto; font-weight: 400; font-size: clamp(46px, 6.4vw, 92px); letter-spacing: -0.025em; line-height: 1; color: #1F4A33; margin-top: 0.04em;"><span style="color: #3C7A56;">kept by</span> <img class="inl r" src="img/heart-icon.webp" alt="" width="96" height="95"> <span style="color: #A8323F;">heart</span></span>
+    </h1>
+    <p style="margin: 18px 0 0; font-size: 16px; font-weight: 600; color: #173B28;">Weddings + Baby showers + Birthdays</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px;">
+      <a class="btn" href="#collections" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #173B28; color: #F6F3E8; font-weight: 600; font-size: 14px; text-decoration: none;">Explore collections</a>
+      <a class="btn" href="#contact" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #173B28; color: #173B28; font-weight: 600; font-size: 14px; text-decoration: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+        Chat with us
+      </a>
+    </div>
+  </div></div>
+
+
+
+</section>
+
+  <!-- Hero ends just above the first red bauble -->
+  <div aria-hidden="true" style="height: max(0px, calc(0.239 * min(1060px, 128vw) - 150px));"></div>
+</div>
+  <!-- Below the hero: the tree stands in front of a scrolling Inter marquee and a rounded evening-sky card -->
+  <div aria-hidden="true" style="position: relative; z-index: 3; display: flex; justify-content: center; margin-top: calc(-0.239 * min(1060px, 128vw)); pointer-events: none;">
+    <div style="position: absolute; z-index: 0; left: -14px; right: -14px; top: calc(0.239 * min(1060px, 128vw)); height: clamp(72px, 10.5vw, 128px); overflow: hidden; display: flex; align-items: center;">
+      <div style="position: absolute; inset: 0; display: flex; align-items: center; clip-path: inset(0 0 0 50%);">
+      <div class="mq" style="font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: clamp(40px, 7.4vw, 118px); line-height: 1; letter-spacing: -0.035em; color: #173B28; white-space: nowrap;">
+        <div style="display: flex; align-items: center;"><span style="padding: 0 .45em; color: #173B28;">Handcrafted gifts</span><img src="img/orn-ball-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #8A2839;">Weddings</span><img src="img/orn-bell-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #3C7A56;">Baby showers</span><img src="img/orn-ball-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #A8323F;">Birthdays</span><img src="img/orn-swirl-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #173B28;">Laser engraving</span><img src="img/orn-bell-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #8A2839;">Made by hand</span><img src="img/orn-swirl-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"></div>
+        <div style="display: flex; align-items: center;"><span style="padding: 0 .45em; color: #3C7A56;">Handcrafted gifts</span><img src="img/orn-bell-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #A8323F;">Weddings</span><img src="img/orn-ball-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #173B28;">Baby showers</span><img src="img/orn-swirl-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #8A2839;">Birthdays</span><img src="img/orn-bell-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #3C7A56;">Laser engraving</span><img src="img/orn-swirl-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #A8323F;">Made by hand</span><img src="img/orn-bell-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"></div>
+      </div>
+      </div>
+      <!-- same marquee with red and green swapped, shown only left of the tree: things come out from behind the tree in the other colour -->
+      <div style="position: absolute; inset: 0; display: flex; align-items: center; clip-path: inset(0 50% 0 0);">
+      <div class="mq" style="font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: clamp(40px, 7.4vw, 118px); line-height: 1; letter-spacing: -0.035em; color: #8A2839; white-space: nowrap;">
+        <div style="display: flex; align-items: center;"><span style="padding: 0 .45em; color: #8A2839;">Handcrafted gifts</span><img src="img/orn-ball-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #173B28;">Weddings</span><img src="img/orn-bell-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #A8323F;">Baby showers</span><img src="img/orn-ball-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #3C7A56;">Birthdays</span><img src="img/orn-swirl-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #8A2839;">Laser engraving</span><img src="img/orn-bell-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #173B28;">Made by hand</span><img src="img/orn-swirl-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"></div>
+        <div style="display: flex; align-items: center;"><span style="padding: 0 .45em; color: #A8323F;">Handcrafted gifts</span><img src="img/orn-bell-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #3C7A56;">Weddings</span><img src="img/orn-ball-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #8A2839;">Baby showers</span><img src="img/orn-swirl-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #173B28;">Birthdays</span><img src="img/orn-bell-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #A8323F;">Laser engraving</span><img src="img/orn-swirl-green.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"><span style="padding: 0 .45em; color: #3C7A56;">Made by hand</span><img src="img/orn-bell-red.webp" alt="" width="96" height="120" style="display: block; height: .8em; width: auto; margin: 0 .14em; filter: drop-shadow(0 6px 8px rgba(23, 59, 40, .25));"></div>
+      </div>
+      </div>
+    </div>
+    <div style="position: absolute; z-index: 0; left: 0; right: 0; top: calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px); height: calc(0.811 * min(1060px, 128vw) - clamp(72px, 10.5vw, 128px) - 8px); border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px rgba(23, 59, 40, .06), 0 10px 30px rgba(23, 59, 40, .14), 0 2px 6px rgba(23, 59, 40, .08); background: #4A3F6B url(img/sky-evening-pixel.png) center bottom / cover no-repeat; image-rendering: pixelated;" data-birds="" class="eve"><div class="flock" aria-hidden="true" style="animation-delay: 0s; animation-duration: 26s;"><svg class="bird" viewBox="0 0 20 8" style="left: 80px; top: 30px; --w: 19px; --f: 0.5s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 63px; top: 44px; --w: 17.8px; --f: 0.57s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.09s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 105px; top: 48px; --w: 17.2px; --f: 0.54s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.07s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 32px; top: 60px; --w: 17.5px; --f: 0.58s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.31s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 114px; top: 57px; --w: 15.7px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.12s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 29px; top: 69px; --w: 15.6px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.12s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 143px; top: 65px; --w: 14.6px; --f: 0.58s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.2s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -11px; top: 81px; --w: 14.7px; --f: 0.55s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.01s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 165px; top: 83px; --w: 14.9px; --f: 0.53s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.48s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -44px; top: 88px; --w: 13.9px; --f: 0.46s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.19s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 197px; top: 97px; --w: 13.1px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.34s;"></path></svg></div><div class="flock" aria-hidden="true" style="animation-delay: 3.5s; animation-duration: 30s;"><svg class="bird" viewBox="0 0 20 8" style="left: 40px; top: 90px; --w: 15px; --f: 0.5s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 17px; top: 102px; --w: 12.8px; --f: 0.53s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.46s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 58px; top: 98px; --w: 12.9px; --f: 0.61s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.09s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -5px; top: 119px; --w: 12.0px; --f: 0.6s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.07s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 88px; top: 112px; --w: 12.4px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.13s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -32px; top: 121px; --w: 10.8px; --f: 0.65s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.3s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 103px; top: 121px; --w: 10.8px; --f: 0.5s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.39s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -40px; top: 143px; --w: 9.3px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.32s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 113px; top: 143px; --w: 10.1px; --f: 0.64s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.24s;"></path></svg></div><div class="flock" aria-hidden="true" style="animation-delay: 7s; animation-duration: 28s;"><svg class="bird" viewBox="0 0 20 8" style="left: 140px; top: 50px; --w: 17px; --f: 0.5s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 116px; top: 62px; --w: 16.1px; --f: 0.51s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.11s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 161px; top: 60px; --w: 16.3px; --f: 0.64s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.1s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 101px; top: 77px; --w: 14.4px; --f: 0.47s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.02s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 179px; top: 77px; --w: 14.4px; --f: 0.63s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.25s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 72px; top: 81px; --w: 12.9px; --f: 0.56s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.43s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 203px; top: 87px; --w: 14.2px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.01s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 62px; top: 104px; --w: 11.3px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.18s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 226px; top: 93px; --w: 11.5px; --f: 0.54s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.17s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 29px; top: 123px; --w: 11.2px; --f: 0.63s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.24s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 240px; top: 102px; --w: 11.2px; --f: 0.46s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.03s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 21px; top: 119px; --w: 9px; --f: 0.56s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.37s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 276px; top: 127px; --w: 9px; --f: 0.54s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.04s;"></path></svg></div><div class="flock" aria-hidden="true" style="animation-delay: 11s; animation-duration: 34s;"><svg class="bird" viewBox="0 0 20 8" style="left: 60px; top: 130px; --w: 13px; --f: 0.5s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 38px; top: 144px; --w: 11.8px; --f: 0.45s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.33s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 77px; top: 142px; --w: 11.0px; --f: 0.58s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.5s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 19px; top: 160px; --w: 11.0px; --f: 0.54s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.23s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 101px; top: 163px; --w: 10.6px; --f: 0.51s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.04s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 5px; top: 163px; --w: 10.0px; --f: 0.58s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.24s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: 115px; top: 167px; --w: 9.8px; --f: 0.49s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.08s;"></path></svg><svg class="bird" viewBox="0 0 20 8" style="left: -17px; top: 184px; --w: 9px; --f: 0.58s;"><path d="M0 7 Q5 1 10 6 Q15 1 20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="animation-delay: 0.1s;"></path></svg></div></div>
+        <!-- Products from the catalog on a 3D ring over the evening sky; cards swing toward the screen and back -->
+    <div class="pc-head" style="top: calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px + 30px);">
+      <div class="pc-title" style="max-width: min(470px, 36%);">
+        <p style="margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #F6F3E8; opacity: .9;">Our collection</p>
+        <h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-optical-sizing: auto; font-weight: 400; font-size: clamp(34px, 4.2vw, 64px); line-height: 1; letter-spacing: -0.02em; color: #F6F3E8;">Handmade gifts for every occasion</h2>
+      </div>
+      <a class="pc-more" href="#collections">View more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+    </div>
+    <div class="rv-stage" role="region" aria-label="Our products" style="top: calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px + (0.811 * min(1060px, 128vw) - clamp(72px, 10.5vw, 128px) - 8px) / 2 - var(--ch) / 2 - var(--cy));">
+      <div class="rv-nav">
+        <button type="button" class="rv-btn" data-dir="-1" aria-label="Previous product"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <button type="button" class="rv-btn" data-dir="1" aria-label="Next product"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+      </div>
+      <div class="rv-ring">
+        <figure class="rc" style="transform: rotateY(0deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Resin Keychain" style="background: #173B28 url(img/card-forest.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/resin-keychain.webp" alt="Resin Keychain" width="520" height="520" loading="lazy">
+            <b>Resin Keychain</b>
+            <span class="price" style="color: #173B28;">&#8377;65</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(30deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Resin Ear Hangings" style="background: #8A2839 url(img/card-wine.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/resin-ear-hangings.webp" alt="Resin Ear Hangings" width="520" height="520" loading="lazy">
+            <b>Resin Ear Hangings</b>
+            <span class="price" style="color: #8A2839;">&#8377;120</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(60deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Personalized Bracelets" style="background: #3C7A56 url(img/card-sage.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/personalized-bracelets.webp" alt="Personalized Bracelets" width="520" height="520" loading="lazy">
+            <b>Personalized Bracelets</b>
+            <span class="price" style="color: #3C7A56;">&#8377;35</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(90deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Magnetic Cards" style="background: #A8323F url(img/card-rose.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/magnetic-cards.webp" alt="Magnetic Cards" width="520" height="520" loading="lazy">
+            <b>Magnetic Cards</b>
+            <span class="price" style="color: #A8323F;">&#8377;50 &#8211; &#8377;150</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(120deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Customized Chains" style="background: #173B28 url(img/card-forest.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/customized-chains.webp" alt="Customized Chains" width="520" height="520" loading="lazy">
+            <b>Customized Chains</b>
+            <span class="price" style="color: #173B28;">&#8377;50 &#8211; &#8377;150</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(150deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Customized Games" style="background: #8A2839 url(img/card-wine.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/customized-games.webp" alt="Customized Games" width="520" height="520" loading="lazy">
+            <b>Customized Games</b>
+            <span class="price" style="color: #8A2839;">&#8377;250 &#8211; &#8377;500</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(180deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Chocolate Wrappings" style="background: #3C7A56 url(img/card-sage.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/chocolate-wrappings.webp" alt="Chocolate Wrappings" width="520" height="520" loading="lazy">
+            <b>Chocolate Wrappings</b>
+            <span class="price" style="color: #3C7A56;">&#8377;10 &#8211; &#8377;40</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(210deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Keepsafe Treasures" style="background: #A8323F url(img/card-rose.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/keepsafe-treasures.webp" alt="Keepsafe Treasures" width="520" height="520" loading="lazy">
+            <b>Keepsafe Treasures</b>
+            <span class="price" style="color: #A8323F;">&#8377;550 &#8211; &#8377;3,500</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(240deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Gift Hampers" style="background: #173B28 url(img/card-forest.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/gift-hampers.webp" alt="Gift Hampers" width="520" height="520" loading="lazy">
+            <b>Gift Hampers</b>
+            <span class="price" style="color: #173B28;">&#8377;500 &#8211; &#8377;4,500</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(270deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Wedding Baskets" style="background: #8A2839 url(img/card-wine.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/wedding-baskets.webp" alt="Wedding Baskets" width="520" height="520" loading="lazy">
+            <b>Wedding Baskets</b>
+            <span class="price" style="color: #8A2839;">&#8377;400 &#8211; &#8377;1,500</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(300deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Baptism Gifts" style="background: #3C7A56 url(img/card-sage.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/baptism-gifts.webp" alt="Baptism Gifts" width="520" height="520" loading="lazy">
+            <b>Baptism Gifts</b>
+            <span class="price" style="color: #3C7A56;">&#8377;60 &#8211; &#8377;2,000</span>
+          </div>
+        </figure>
+        <figure class="rc" style="transform: rotateY(330deg) translateZ(var(--r));">
+          <div class="pc" role="button" tabindex="0" aria-label="View Diwali Gifts" style="background: #A8323F url(img/card-rose.webp) center / 100% 100% no-repeat;">
+            <button type="button" class="pc-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            <img src="img/products/diwali-gifts.webp" alt="Diwali Gifts" width="520" height="520" loading="lazy">
+            <b>Diwali Gifts</b>
+            <span class="price" style="color: #A8323F;">&#8377;250 &#8211; &#8377;4,500</span>
+          </div>
+        </figure>
+      </div>
+    </div>
+    <img src="img/tree-final.png" alt="" width="1024" height="1536" style="position: relative; z-index: 1; display: block; flex-shrink: 0; width: 1060px; max-width: 128vw; height: auto; filter: drop-shadow(0 0 28px rgba(255, 214, 110, .3));">
+  </div>
+</div>
+<script>
+// stand-in for the design canvas runtime
+class DCLogic {}
+class Component extends DCLogic {
+  componentDidMount() { this._t = setTimeout(() => { this.startToys(); this.startMarquee(); this.startBirds(); this.startRing(); }, 0); }
+  componentWillUnmount() {
+    clearTimeout(this._t);
+    cancelAnimationFrame(this._raf);
+    cancelAnimationFrame(this._mqRaf);
+    if (this._birdsIO) this._birdsIO.disconnect();
+    if (this._ringOff) this._ringOff();
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+  }
+  startToys() {
+    const root = this._root || document.querySelector('[data-toys]');
+    if (!root) return;
+    const sec = root.parentElement;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const N = 14, G = 1500, DT = 1 / 60;
+    let W = 0, H = 0;
+    const toys = Array.prototype.map.call(root.querySelectorAll('img[data-toy]'), (img, i) => {
+      const g = root.querySelector('g[data-rope="' + img.dataset.toy + '"]');
+      return { img, paths: g ? Array.prototype.slice.call(g.querySelectorAll('path')) : [], side: img.dataset.side, pos: img.dataset.pos,
+        w: +img.getAttribute('width'), h: +img.getAttribute('height'), len: +img.dataset.len, ax: +img.dataset.ax, ay: +img.dataset.ay,
+        floats: img.dataset.toy === 'balloon', phase: i * 1.7, pts: [], rot: 0, held: false, floatUntil: 0, hist: [] };
+    });
+    const layout = () => {
+      W = sec.clientWidth; H = sec.clientHeight;
+      // desktop: full size, approved positions; phone: half size on short strings in a band above the headline
+      const phone = W < 640, s = phone ? 0.5 : 1;
+      toys.forEach((t) => {
+        t.on = getComputedStyle(t.img).display !== 'none';
+        const d = t.img.dataset, side = phone ? d.mside : t.side, p = phone ? d.mpos : t.pos, len = phone ? +d.mlen : t.len;
+        const pos = p.slice(-1) === '%' ? W * parseFloat(p) / 100 : parseFloat(p);
+        t.sw = t.w * s; t.sh = t.h * s; t.sax = t.ax * s; t.say = t.ay * s; t.slen = phone ? len + t.say : len;
+        // never longer than the hero allows: the toy always hangs free above the bottom edge
+        t.slen = Math.max(20, Math.min(t.slen, H - t.sh + t.say - 50)); t.seg0 = t.slen / N;
+        t.img.style.width = t.sw + 'px';
+        t.img.style.transformOrigin = t.sax + 'px ' + t.say + 'px';
+        t.anchorX = side === 'left' ? pos + t.sax : W - pos - t.sw + t.sax; t.anchorY = -30;
+        t.pts = [];
+        for (let k = 0; k <= N; k++) { const y = t.anchorY + t.seg0 * k; t.pts.push({ x: t.anchorX, y: y, px: t.anchorX, py: y }); }
+        if (!t.on) t.paths.forEach((q) => q.setAttribute('d', ''));
+      });
+    };
+    const toLocal = (e) => { const r = sec.getBoundingClientRect(), k = r.width / W || 1; return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; };
+    const clampTarget = (t, x, y) => {
+      const dx = x - t.anchorX, dy = y - t.anchorY, d = Math.hypot(dx, dy), m = t.slen * 0.999;
+      return d > m ? { x: t.anchorX + dx / d * m, y: t.anchorY + dy / d * m } : { x: x, y: y };
+    };
+    toys.forEach((t) => {
+      const img = t.img;
+      img.addEventListener('pointerdown', (e) => {
+        if (!t.on) return;
+        e.preventDefault();
+        try { img.setPointerCapture(e.pointerId); } catch (err) {}
+        const q = toLocal(e), last = t.pts[N];
+        t.held = true; img.classList.add('held');
+        t.offX = q.x - last.x; t.offY = q.y - last.y;
+        t.downT = performance.now(); t.downX = q.x; t.downY = q.y; t.moved = 0;
+        t.target = { x: last.x, y: last.y }; t.hist = [{ x: last.x, y: last.y, t: t.downT }];
+      });
+      img.addEventListener('pointermove', (e) => {
+        if (!t.held) return;
+        const q = toLocal(e);
+        t.moved = Math.max(t.moved, Math.hypot(q.x - t.downX, q.y - t.downY));
+        t.target = clampTarget(t, q.x - t.offX, q.y - t.offY);
+        t.hist.push({ x: t.target.x, y: t.target.y, t: performance.now() });
+        if (t.hist.length > 6) t.hist.shift();
+      });
+      const release = () => {
+        if (!t.held) return;
+        t.held = false; img.classList.remove('held');
+        const now = performance.now(), last = t.pts[N];
+        if (t.moved < 6 && now - t.downT < 350) {
+          if (t.floats) t.floatUntil = now + 2800;
+          else { last.px = last.x - (Math.random() < 0.5 ? -1 : 1) * 9; }
+          return;
+        }
+        const a = t.hist[0], b = t.hist[t.hist.length - 1], span = Math.max(16, b.t - a.t) / 1000;
+        let vx = (b.x - a.x) / span, vy = (b.y - a.y) / span;
+        const sp = Math.hypot(vx, vy), cap = 2600;
+        if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+        last.px = last.x - vx * DT; last.py = last.y - vy * DT;
+      };
+      img.addEventListener('pointerup', release);
+      img.addEventListener('pointercancel', release);
+    });
+    const step = (now) => {
+      toys.forEach((t) => {
+        if (!t.on) return;
+        const P = t.pts, last = P[N];
+        const floating = t.floats && now < t.floatUntil;
+        // rope breathes a little so idle toys bob up and down
+        const seg = t.seg0 * (1 + (t.held || reduce ? 0 : 0.012 * Math.sin(now * 0.0017 + t.phase)));
+        for (let k = 1; k <= N; k++) {
+          const p = P[k];
+          if (k === N && t.held) continue;
+          const vx = (p.x - p.px) * 0.988, vy = (p.y - p.py) * 0.988;
+          p.px = p.x; p.py = p.y;
+          let ax = 0, ay = floating ? G * 0.2 : G;
+          if (k === N) {
+            if (floating) ay = -1200;
+            if (!reduce) ax = 80 * Math.sin(now * 0.0011 + t.phase);
+          }
+          p.x += vx + ax * DT * DT; p.y += vy + ay * DT * DT;
+        }
+        if (t.held) { last.x = t.target.x; last.y = t.target.y; last.px = last.x; last.py = last.y; }
+        P[0].x = t.anchorX; P[0].y = t.anchorY;
+        for (let it = 0; it < 24; it++) {
+          for (let k = 0; k < N; k++) {
+            const a = P[k], b = P[k + 1];
+            const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.0001;
+            if (d <= seg) continue; // rope: only resists stretching, so it can go slack
+            const wa = k === 0 ? 0 : 1, wb = k + 1 === N ? (t.held ? 0 : 0.22) : 1, sum = wa + wb;
+            if (!sum) continue;
+            const f = (d - seg) / d;
+            a.x += dx * f * wa / sum; a.y += dy * f * wa / sum;
+            b.x -= dx * f * wb / sum; b.y -= dy * f * wb / sum;
+          }
+        }
+        if (!t.held) {
+          const m = 24, top = 10, floor = H - t.sh + t.say - 8;
+          if (last.x < m) { const v = last.x - last.px; last.x = m; last.px = m + v * 0.55; }
+          if (last.x > W - m) { const v = last.x - last.px; last.x = W - m; last.px = W - m + v * 0.55; }
+          if (last.y < top) { const v = last.y - last.py; last.y = top; last.py = top + v * 0.5; }
+          if (last.y > floor) { const v = last.y - last.py; last.y = floor; last.py = floor + v * 0.5; }
+        }
+      });
+    };
+    const render = (now) => {
+      toys.forEach((t) => {
+        if (!t.on) return;
+        const P = t.pts, last = P[N], ref = P[N - 3];
+        const floating = t.floats && now < t.floatUntil;
+        const taut = Math.hypot(last.x - t.anchorX, last.y - t.anchorY) > t.slen * 0.95;
+        let target = taut && !floating ? -Math.atan2(last.x - ref.x, last.y - ref.y) * 180 / Math.PI : 0;
+        target = Math.max(-70, Math.min(70, target));
+        t.rot += (target - t.rot) * 0.18;
+        t.img.style.transform = 'translate(' + (last.x - t.sax).toFixed(1) + 'px,' + (last.y - t.say).toFixed(1) + 'px) rotate(' + t.rot.toFixed(2) + 'deg)';
+        let d = 'M' + P[0].x.toFixed(1) + ' ' + P[0].y.toFixed(1);
+        for (let k = 1; k < N; k++) {
+          const mx = (P[k].x + P[k + 1].x) / 2, my = (P[k].y + P[k + 1].y) / 2;
+          d += ' Q' + P[k].x.toFixed(1) + ' ' + P[k].y.toFixed(1) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1);
+        }
+        d += ' L' + last.x.toFixed(1) + ' ' + last.y.toFixed(1);
+        t.paths.forEach((p) => p.setAttribute('d', d));
+      });
+    };
+    layout();
+    let prev = performance.now(), acc = 0;
+    const loop = (now) => {
+      if (sec.clientWidth !== W) layout();
+      acc += Math.min(50, now - prev); prev = now;
+      while (acc >= 1000 / 60) { step(now); acc -= 1000 / 60; }
+      render(now);
+      this._raf = requestAnimationFrame(loop);
+    };
+    this._onResize = () => layout();
+    window.addEventListener('resize', this._onResize);
+    this._raf = requestAnimationFrame(loop);
+  }
+  startMarquee() {
+    // both marquee copies (normal + colour-swapped) move from the same clock so they never drift apart
+    const els = Array.prototype.slice.call(document.querySelectorAll('.mq'));
+    if (!els.length) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t0 = performance.now(), LOOP = 38000;
+    const tick = (now) => {
+      const half = els[0].scrollWidth / 2;
+      const x = reduce ? 0 : -(((now - t0) % LOOP) / LOOP) * half;
+      const tf = 'translateX(' + x.toFixed(2) + 'px)';
+      els.forEach((e) => { e.style.transform = tf; });
+      this._mqRaf = requestAnimationFrame(tick);
+    };
+    this._mqRaf = requestAnimationFrame(tick);
+  }
+  startBirds() {
+    // birds fly across once, the first time the evening sky scrolls into view
+    const sky = document.querySelector('[data-birds]');
+    if (!sky) return;
+    if (!('IntersectionObserver' in window)) { sky.classList.add('birds-go'); return; }
+    this._birdsIO = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { sky.classList.add('birds-go'); this._birdsIO.disconnect(); }
+    }, { threshold: 0.25 });
+    this._birdsIO.observe(sky);
+  }
+  startRing() {
+    // product ring: still by default, turned by the arrows, drag/swipe or sideways scroll; a clicked card turns to the front and comes forward
+    const ring = document.querySelector('.rv-ring');
+    if (!ring) return;
+    const stage = ring.parentElement;
+    const figs = Array.prototype.slice.call(ring.querySelectorAll('.rc'));
+    const N = figs.length, STEP = 360 / N;
+    const base = figs.map((f) => f.style.transform);
+    let idx = 0, ang = 0, open = -1, timer = 0, lastFocus = null;
+    const apply = () => { ring.style.transform = 'translateZ(calc(-1 * var(--r))) rotateX(-7deg) rotateY(' + ang.toFixed(2) + 'deg)'; };
+    const goTo = (i) => { idx = i; ang = -idx * STEP; apply(); };
+    const close = () => {
+      clearTimeout(timer);
+      if (open < 0) return;
+      figs[open].classList.remove('open'); figs[open].style.transform = base[open];
+      ring.classList.remove('has-open'); open = -1;
+      if (lastFocus) lastFocus.focus();
+    };
+    const openCard = (i) => {
+      if (open === i) return;
+      close();
+      const target = i + Math.round((idx - i) / N) * N;   // nearest way round
+      const turning = target !== idx;
+      goTo(target);
+      open = i; ring.classList.add('has-open');
+      lastFocus = figs[i].querySelector('.pc');
+      timer = setTimeout(() => {
+        if (open !== i) return;
+        figs[i].classList.add('open');
+        figs[i].style.transform = base[i].replace('translateZ(var(--r))', 'translateZ(calc(var(--r) + 170px)) scale(1.18)');
+        const x = figs[i].querySelector('.pc-x'); if (x) x.focus({ preventScroll: true });
+      }, turning ? 520 : 0);
+    };
+    const off = [];
+    const on = (el, ev, fn, opt) => { el.addEventListener(ev, fn, opt); off.push(() => el.removeEventListener(ev, fn, opt)); };
+    Array.prototype.forEach.call(stage.querySelectorAll('.rv-btn'), (b) => on(b, 'click', () => { close(); goTo(idx + Number(b.dataset.dir)); }));
+    figs.forEach((f, i) => {
+      const pc = f.querySelector('.pc'), x = f.querySelector('.pc-x');
+      on(pc, 'click', (e) => { if (ring.dataset.dragged === '1') return; if (x && x.contains(e.target)) return; openCard(i); });
+      on(pc, 'keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === pc) { e.preventDefault(); openCard(i); } });
+      if (x) on(x, 'click', (e) => { e.stopPropagation(); close(); });
+    });
+    on(document, 'keydown', (e) => { if (e.key === 'Escape') close(); });
+    // drag / swipe
+    let down = null;
+    on(ring, 'pointerdown', (e) => {
+      if (e.button !== 0 || open >= 0) return;
+      down = { x: e.clientX, a: ang, moved: false }; ring.dataset.dragged = '0';
+    });
+    on(window, 'pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      if (!down.moved && Math.abs(dx) < 6) return;
+      down.moved = true; ring.classList.add('dragging'); ring.dataset.dragged = '1';
+      ang = down.a + dx * 0.25; apply();
+    });
+    const up = () => {
+      if (!down) return;
+      const moved = down.moved; down = null;
+      ring.classList.remove('dragging');
+      if (moved) { goTo(Math.round(-ang / STEP)); setTimeout(() => { ring.dataset.dragged = '0'; }, 0); }
+    };
+    on(window, 'pointerup', up); on(window, 'pointercancel', up);
+    // sideways trackpad scroll
+    let acc = 0, lock = 0;
+    on(ring, 'wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (open >= 0 || Date.now() < lock) return;
+      acc += e.deltaX;
+      if (Math.abs(acc) > 40) { goTo(idx + (acc > 0 ? 1 : -1)); acc = 0; lock = Date.now() + 350; }
+    }, { passive: false });
+    apply();
+    this._ringOff = () => { clearTimeout(timer); off.forEach((f) => f()); };
+  }
+  renderVals() {
+    if (!this.rootRef) this.rootRef = (el) => { this._root = el; };
+    return { rootRef: this.rootRef };
+  }
+}
+const app = new Component(); app.renderVals(); app.componentDidMount();
+</script>
+</body>
+</html>
