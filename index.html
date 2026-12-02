@@ -75,32 +75,102 @@ a{color:#173B28}a:hover{color:#2E6043}
 .ns-btn .mg i:nth-child(3){left:62%;top:-50%;background:#3ED2C2;animation-duration:13s;animation-delay:-8s}
 .ns-btn .mg::after{content:"";position:absolute;left:28%;right:28%;bottom:-55%;height:80%;border-radius:50%;background:rgba(255,255,255,.7);animation:mgp 4.5s ease-in-out infinite}
 .ns-btn::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.ns-btn>span:not(.mg),.ns-btn img{position:relative;z-index:1}
-.ns-btn img{width:40px;height:40px;margin:-4px 0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));animation:gbob 3.2s ease-in-out infinite}
+.ns-btn>span:not(.mg){position:relative;z-index:1}
+.ns-btn .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#F6F3E8;color:#173B28;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ns-btn .ic svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ns-btn:hover .ic{transform:scale(1.08)}
+.ns-btn:hover .ic svg{transform:rotate(45deg)}
 .ns-btn:hover{transform:translateY(-3px) scale(1.02);color:#fff;box-shadow:0 24px 46px -16px rgba(0,0,0,.8),0 0 52px -6px rgba(255,154,174,.55)}
 .ns-btn:hover::before{transform:translateX(130%)}
 .ns-btn:hover .mg i{animation-duration:3.5s}
-.ns-btn:hover img{animation:gwig .6s ease-in-out}
 .ns-btn:focus-visible{outline:3px solid #F6F3E8;outline-offset:4px}
 @keyframes mgd{0%{transform:translate(0,0) scale(1)}50%{transform:translate(28%,12%) scale(1.25)}100%{transform:translate(-18%,-6%) scale(.9)}}
 @keyframes mgp{0%,100%{opacity:.55;transform:scaleX(1)}50%{opacity:.85;transform:scaleX(1.2)}}
-@keyframes gbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
-@keyframes gwig{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.12)}75%{transform:rotate(12deg) scale(1.12)}}
-.stump{position:absolute;z-index:3;bottom:calc(-1 * var(--mb) + var(--mh) * .62);right:calc(50% + 330px);width:290px;padding:20px 22px;border-radius:22px;background:linear-gradient(160deg,rgba(18,30,72,.72),rgba(8,14,40,.6));border:1px solid rgba(246,243,232,.18);box-shadow:0 20px 44px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);color:#F6F3E8;will-change:transform}
-.stump .ns-eb{margin:0 0 8px}
-.stump b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:25px;line-height:1.12;margin-bottom:8px}
-.stump p{margin:0;font-size:14px;line-height:1.5;opacity:.85}
-@media (max-width:1100px){.stump{right:auto;left:50%;margin-left:-145px;bottom:calc(-1 * var(--mb) + 14px)}}
-@media (max-width:640px){.stump{width:260px;margin-left:-130px;padding:14px 18px;bottom:calc(-1 * var(--mb) - 40px)}.stump b{font-size:20px}}
-@media (prefers-reduced-motion: reduce){.ns-btn .mg i,.ns-btn .mg::after,.ns-btn img{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ns-btn .mg i,.ns-btn .mg::after{animation:none!important}}
 .meadow{position:absolute;z-index:2;left:0;right:0;bottom:calc(-1 * var(--mb));height:var(--mh);border-radius:0 0 28px 28px;overflow:hidden;pointer-events:none;display:flex;justify-content:center}
 .meadow img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 @media (max-width:640px){.night{top:calc(calc(0.239 * min(1060px, 128vw)) + clamp(72px, 10.5vw, 128px) + 8px + 440px + 10px)!important;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 50px);mask-image:linear-gradient(to bottom,transparent,#000 50px)}.tw{--mh:150px;--mb:calc(0.683 * var(--mh) - 9px)}}
+.bento{position:relative;z-index:4;margin-top:-62vh;padding:0 clamp(10px,3vw,48px)}
+.bg-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:14px}
+.bx{border-radius:26px;padding:26px 26px 24px;background:#F6F3E8;color:#173B28;box-shadow:0 30px 60px -30px rgba(4,8,30,.75);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.bx h3{margin:0 0 10px;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1.05;letter-spacing:-.015em}
+.bx p{margin:0;font-size:15px;line-height:1.55}
+.bx .k{margin:0 0 12px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.bx-about{grid-column:span 2;grid-row:span 2;background:#173B28;color:#F6F3E8;justify-content:space-between}
+.bx-about img{width:64px;height:auto;border-radius:14px;background:#F6F3E8;padding:6px;box-sizing:border-box}
+.bx-about h3{font-size:clamp(32px,3.4vw,50px);max-width:13ch;margin-top:22px}
+.bx-about p{opacity:.85;max-width:46ch}
+.bx-about .fam{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.bx-about .fam span,.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.bx-about .fam span{background:rgba(246,243,232,.12);border:1px solid rgba(246,243,232,.2)}
+.bx-coll{grid-column:span 2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{background:#fff;border:1px solid rgba(23,59,40,.12);color:#173B28}
+.chip i{font-style:normal;color:#8A2839;font-weight:700}
+.bx-steps{grid-row:span 2;background:#DCE8D9}
+.bx-steps ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.bx-steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:14px;line-height:1.45}
+.bx-steps li b{display:block;font-size:15px}
+.bx-steps li span:first-child{font-family:'Newsreader',Georgia,serif;font-size:24px;line-height:1;color:#8A2839}
+.bx-quote{background:#8A2839;color:#F6F3E8;justify-content:space-between}
+.bx-quote blockquote{margin:0;font-family:'Newsreader',Georgia,serif;font-size:19px;line-height:1.3}
+.bx-quote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;opacity:.85}
+.bx-vals{grid-column:span 2;flex-direction:row;gap:22px;align-items:flex-start}
+.bx-vals div{flex:1}
+.bx-vals b{display:block;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:22px;margin:10px 0 6px}
+.bx-vals p{font-size:14px;opacity:.8}
+.bx-vals svg{color:#8A2839}
+.bx-contact{background:#0E1A2E;color:#F6F3E8;justify-content:space-between;text-decoration:none;transition:transform .3s}
+.bx-contact:hover{transform:translateY(-3px);color:#F6F3E8}
+.bx-contact .ic{align-self:flex-end;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#F6F3E8;color:#173B28;transition:transform .3s}
+.bx-contact:hover .ic{transform:rotate(45deg)}
+.bx-contact p{opacity:.8;font-size:14px}
+.bx-contact h3{margin-top:auto}
+@media (max-width:980px){.bg-grid{grid-template-columns:repeat(2,1fr)}.bx-about,.bx-coll,.bx-vals{grid-column:span 2}.bx-about{grid-row:auto}.bx-steps{grid-row:span 2}}
+@media (max-width:640px){.bento{margin-top:-46vh}.bg-grid{grid-template-columns:1fr}.bx-about,.bx-coll,.bx-vals,.bx-steps{grid-column:auto;grid-row:auto}.bx-vals{flex-direction:column;gap:14px}.bx{padding:22px 20px}}
+.clash{position:relative;margin:clamp(72px,10vw,140px) auto 0;max-width:1240px;text-align:center;padding:0 12px}
+.clash .k{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8A2839}
+.clash h2{margin:0 auto 14px;max-width:16ch;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,4.8vw,70px);line-height:1;letter-spacing:-.02em}
+.clash .lede{margin:0 auto;max-width:540px;font-size:17px;line-height:1.55;opacity:.8}
+.cl-stage{position:relative;height:clamp(260px,32vw,420px);margin:18px 0 0}
+.cl-stage img{position:absolute;top:50%;left:50%;width:min(620px,70vw);height:auto;will-change:transform;filter:drop-shadow(0 24px 22px rgba(23,59,40,.22))}
+.cl-burst{position:absolute;top:50%;left:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,214,110,.35) 35%,transparent 68%);opacity:0;transform:scale(.3);pointer-events:none}
+.cl-burst.on{animation:clb .9s ease-out forwards}
+@keyframes clb{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.1)}100%{opacity:.35;transform:scale(1.5)}}
+.cl-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:980px;margin:6px auto 0;text-align:left}
+.cl-card{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:26px;background:#F6F3E8;color:#173B28;text-decoration:none;box-shadow:0 0 0 1px rgba(23,59,40,.08),0 20px 40px -28px rgba(23,59,40,.5);transition:transform .3s}
+.cl-card:hover{transform:translateY(-3px);color:#173B28}
+.cl-card h3{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:28px;line-height:1.05}
+.cl-card p{margin:0;font-size:15px;line-height:1.55;opacity:.8}
+.cl-card .go{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px}
+.cl-card .go span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#173B28;color:#F6F3E8;transition:transform .3s}
+.cl-card:hover .go span{transform:rotate(45deg)}
+.cl-card.wine .go span{background:#8A2839}
+@media (max-width:640px){.cl-cards{grid-template-columns:1fr}}
+.ft{margin-top:clamp(72px,10vw,140px);border-radius:28px;overflow:hidden;background:#F6F3E8;color:#173B28;box-shadow:0 0 0 1px rgba(23,59,40,.07)}
+.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.2fr;gap:32px;padding:clamp(32px,4vw,56px) clamp(22px,4vw,56px) 28px}
+.ft-brand{display:flex;flex-direction:column;gap:14px}
+.ft-brand a.lg{display:flex;align-items:center;gap:12px;text-decoration:none;color:#173B28;font-family:'Newsreader',Georgia,serif;font-size:22px}
+.ft-brand img{width:48px;height:auto;border-radius:10px}
+.ft-brand p{margin:0;font-size:14px;line-height:1.55;opacity:.75;max-width:34ch}
+.ft-made{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#141414;color:#fff;font-size:12px;font-weight:600;text-decoration:none}
+.ft-made i{width:7px;height:7px;border-radius:50%;background:#c6f432}
+.ft h4{margin:4px 0 14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+.ft ul a{color:#173B28;text-decoration:none}
+.ft ul a:hover{color:#8A2839}
+.ft-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 clamp(22px,4vw,56px);padding:20px 0 24px;border-top:1px solid rgba(23,59,40,.12);font-size:13px;opacity:.75}
+.ft-art{position:relative;height:clamp(200px,26vw,380px);background:#0B1440 url(img/sky-night-pixel.webp) center 40%/cover no-repeat;image-rendering:pixelated;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.ft-art b{position:relative;z-index:1;margin-bottom:clamp(18px,3vw,40px);font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(76px,17vw,270px);line-height:.8;letter-spacing:-.035em;color:#F6F3E8;text-shadow:0 0 40px rgba(255,214,110,.45),0 6px 30px rgba(6,10,40,.6);white-space:nowrap}
+.ft-art img{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:42%;object-fit:cover;object-position:center top;image-rendering:auto}
+@media (max-width:900px){.ft-top{grid-template-columns:1fr 1fr}.ft-brand{grid-column:span 2}}
+@media (max-width:520px){.ft-top{grid-template-columns:1fr}.ft-brand{grid-column:auto}}
+@media (prefers-reduced-motion: reduce){.cl-burst.on{animation:none;opacity:.4}}
 @media (prefers-reduced-motion: reduce){.toy,.inl,.flock,.bird path{animation:none!important}.rv-ring{animation:none;transform:translateZ(calc(-1 * var(--r))) rotateX(-7deg)}}
 </style>
 </head>
 <body>
-<div class="page" data-page="" style="position: relative; overflow-x: clip; box-sizing: border-box; min-height: 100vh; padding: 0 14px 96px; background: #EEF3EC; font-family: 'Inter Tight', system-ui, sans-serif; color: #173B28;">
+<div class="page" data-page="" style="position: relative; overflow-x: clip; box-sizing: border-box; min-height: 100vh; padding: 0 14px 14px; background: #EEF3EC; font-family: 'Inter Tight', system-ui, sans-serif; color: #173B28;">
 
 
   <!-- Header on the plain page background -->
@@ -314,21 +384,102 @@ a{color:#173B28}a:hover{color:#2E6043}
     <img src="img/tree-final.webp" class="tree" alt="" width="1024" height="1536" decoding="async" style="position: relative; z-index: 1; display: block; flex-shrink: 0; width: 1060px; max-width: 128vw; height: auto; filter: drop-shadow(0 0 28px rgba(255, 214, 110, .3));">
     <div class="meadow" aria-hidden="true"><img src="img/meadow.webp" alt="" width="1800" height="300" loading="lazy" decoding="async"></div>
     <div class="ground" aria-hidden="true"></div>
-    <div class="stump"><p class="ns-eb">From our workshop</p><b>Made by hand, one keepsake at a time</b><p>Hand-cut, hand-painted and wrapped with care, ready to sit beneath someone&#8217;s tree.</p></div>
   </div>
+  <!-- Bento: rises over the tree stump on the night sky -->
+  <section class="bento" aria-label="About V&amp;J Keepsafe Creations">
+    <div class="bg-grid">
+      <div class="bx bx-about">
+        <div><img src="img/vj-logo.webp" alt="V&amp;J Keepsafe Creations logo" width="64" height="70" loading="lazy">
+        <h3>A mother and her children, crafting love</h3>
+        <p>V&amp;J Keepsafe Creations is a passion-driven journey built on creativity and love. Every product is carefully handcrafted and customised to suit your occasion, whether it&#8217;s a wedding, engagement, baby shower, birthday or religious celebration.</p></div>
+        <div class="fam"><span>Vinola</span><span>Veronica</span><span>Jeremiah</span></div>
+      </div>
+      <div class="bx bx-coll">
+        <p class="k">Our collections</p>
+        <div class="chips"><span class="chip">Return gift cards &amp; tags <i>&#8377;40+</i></span><span class="chip">Dental gifts &amp; souvenirs <i>&#8377;25+</i></span><span class="chip">Magnets &amp; keychains <i>&#8377;15+</i></span><span class="chip">Acrylic &amp; keepsake art <i>&#8377;550+</i></span><span class="chip">Marriage &amp; engagement trays <i>&#8377;400+</i></span><span class="chip">Religious function trays <i>&#8377;60+</i></span><span class="chip">Keepsafe hampers <i>&#8377;500+</i></span></div>
+      </div>
+      <div class="bx bx-steps">
+        <p class="k">How to order</p>
+        <ol>
+          <li><span>01</span><span><b>Share your event</b>Occasion, theme and preferences.</span></li>
+          <li><span>02</span><span><b>Design together</b>We shape every detail with you.</span></li>
+          <li><span>03</span><span><b>Quote &amp; confirm</b>Transparent pricing, no hidden costs.</span></li>
+          <li><span>04</span><span><b>Made with love</b>Handcrafted and delivered with care.</span></li>
+        </ol>
+      </div>
+      <figure class="bx bx-quote" style="margin:0">
+        <blockquote>&#8220;The marriage trays were absolutely stunning! Every detail was perfect.&#8221;</blockquote>
+        <figcaption><cite>Priya Sharma &#183; Wedding</cite></figcaption>
+      </figure>
+      <div class="bx bx-vals">
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Made with love</b><p>Every piece handcrafted with care and attention to detail.</p></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg><b>Fully customised</b><p>Designs tailored to your theme, occasion and personality.</p></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><b>Memorable</b><p>Gifts that are not just seen, but remembered forever.</p></div>
+      </div>
+      <a class="bx bx-contact" href="https://wa.me/918608089797?text=Hi!%20I%27m%20interested%20in%20your%20creations" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>
+        <h3>Chat with us</h3>
+        <p>WhatsApp +91 86080 89797</p>
+      </a>
+    </div>
+  </section>
   <!-- On the night sky: send people to the store to choose and customise -->
   <section class="ns" aria-labelledby="ns-title">
     <p class="ns-eb">Made to order</p>
     <h2 id="ns-title">Tell us what you&#8217;d love us to make</h2>
     <p class="ns-lede">Browse the full range on the V&amp;J Keepsafe Creations store, pick a piece you like, and share the names, colours and little details. We handcraft it just for you.</p>
-    <a class="ns-btn" href="https://vjkeepsafecreations.store/" target="_blank" rel="noopener"><span class="mg" aria-hidden="true"><i></i><i></i><i></i></span><span>Visit the store</span><img src="img/gift.webp" alt="" width="40" height="40" decoding="async"></a>
+    <a class="ns-btn" href="https://vjkeepsafecreations.store/" target="_blank" rel="noopener"><span class="mg" aria-hidden="true"><i></i><i></i><i></i></span><span>Visit the store</span><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
   </section>
+  <!-- New initiative: two bamboo pieces cross like swords as the section scrolls in -->
+  <section class="clash" aria-labelledby="cl-title">
+    <p class="k">A new initiative</p>
+    <h2 id="cl-title">Personalized bamboo oral care</h2>
+    <p class="lede">Created with a dentist&#8217;s perspective: thoughtful for your patients, kind to the planet, and customised just for your practice.</p>
+    <div class="cl-stage" aria-hidden="true">
+      <div class="cl-burst"></div>
+      <img class="cl-a" src="img/brush.webp" alt="" width="1000" height="113" loading="lazy" decoding="async">
+      <img class="cl-b" src="img/tongue.webp" alt="" width="1000" height="246" loading="lazy" decoding="async">
+    </div>
+    <div class="cl-cards">
+      <a class="cl-card" href="https://vjkeepsafecreations.store/bamboo-toothbrush" target="_blank" rel="noopener"><p class="k" style="margin:0;text-align:left">Toothbrush</p><h3>Personalized bamboo toothbrush</h3><p>Engraved with your clinic name, doctor&#8217;s name or logo: a plastic-free everyday essential your patients keep.</p><span class="go">Explore the page <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></span></a>
+      <a class="cl-card wine" href="https://vjkeepsafecreations.store/bamboo-tongue-cleaner" target="_blank" rel="noopener"><p class="k" style="margin:0;text-align:left">Tongue cleaner</p><h3>Personalized bamboo tongue cleaner</h3><p>A smooth, safe, zero-waste addition to patient care kits, welcome kits and dental camps.</p><span class="go">Explore the page <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></span></a>
+    </div>
+  </section>
+  <footer class="ft">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="lg" href="https://vjkeepsafecreations.store/" target="_blank" rel="noopener"><img src="img/vj-logo.webp" alt="" width="48" height="53" loading="lazy">V&amp;J Keepsafe Creations</a>
+        <p>Gifts that speak love. Handcrafted, customised keepsakes for weddings, baby showers, birthdays and religious celebrations.</p>
+        <a class="ft-made" href="https://www.jittersystem.com/" target="_blank" rel="noopener"><i></i>Made by JitterSystem</a>
+      </div>
+      <nav aria-label="Quick links"><h4>Quick links</h4><ul>
+        <li><a href="https://vjkeepsafecreations.store/#about" target="_blank" rel="noopener">About us</a></li>
+        <li><a href="https://vjkeepsafecreations.store/#collections" target="_blank" rel="noopener">Collections</a></li>
+        <li><a href="https://vjkeepsafecreations.store/#order" target="_blank" rel="noopener">How to order</a></li>
+        <li><a href="https://vjkeepsafecreations.store/#testimonials" target="_blank" rel="noopener">Testimonials</a></li>
+        <li><a href="https://vjkeepsafecreations.store/#contact" target="_blank" rel="noopener">Contact</a></li>
+      </ul></nav>
+      <nav aria-label="Bamboo oral care"><h4>Bamboo oral care</h4><ul>
+        <li><a href="https://vjkeepsafecreations.store/bamboo-toothbrush" target="_blank" rel="noopener">Bamboo toothbrush</a></li>
+        <li><a href="https://vjkeepsafecreations.store/bamboo-tongue-cleaner" target="_blank" rel="noopener">Bamboo tongue cleaner</a></li>
+        <li><a href="https://vjkeepsafecreations.store/#collections" target="_blank" rel="noopener">Dental gifts &amp; souvenirs</a></li>
+      </ul></nav>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="tel:+918608089797">+91 86080 89797</a></li>
+        <li><a href="mailto:vjkeepsafecreations@gmail.com">vjkeepsafecreations@gmail.com</a></li>
+        <li><a href="https://instagram.com/vjkeepsafecreations" target="_blank" rel="noopener">Instagram &#183; @vjkeepsafecreations</a></li>
+        <li><a href="https://wa.me/918608089797?text=Hi!%20I%27m%20interested%20in%20your%20creations" target="_blank" rel="noopener">WhatsApp us</a></li>
+      </ul></div>
+    </div>
+    <div class="ft-bar"><span>&#169; 2026 V&amp;J Keepsafe Creations. All rights reserved.</span><span>Handcrafted. Heartmade. Memorable.</span></div>
+    <div class="ft-art" aria-hidden="true"><b>Keepsafe</b><img src="img/meadow.webp" alt="" width="1800" height="300" loading="lazy" decoding="async"></div>
+  </footer>
 </div>
 <script>
 // stand-in for the design canvas runtime
 class DCLogic {}
 class Component extends DCLogic {
-  componentDidMount() { this._t = setTimeout(() => { this.startToys(); this.startMarquee(); this.startBirds(); this.startRing(); this.startNight(); }, 0); }
+  componentDidMount() { this._t = setTimeout(() => { this.startToys(); this.startMarquee(); this.startBirds(); this.startRing(); this.startNight(); this.startClash(); }, 0); }
   componentWillUnmount() {
     clearTimeout(this._t);
     cancelAnimationFrame(this._raf);
@@ -338,6 +489,7 @@ class Component extends DCLogic {
     if (this._mqResize) window.removeEventListener('resize', this._mqResize);
     if (this._ringOff) this._ringOff();
     if (this._nightOff) this._nightOff();
+    if (this._clashOff) this._clashOff();
     if (this._onResize) window.removeEventListener('resize', this._onResize);
   }
   startToys() {
@@ -612,7 +764,7 @@ class Component extends DCLogic {
     const tw = document.querySelector('.tw');
     const night = tw && tw.querySelector('.night'), tree = tw && tw.querySelector('.tree'), meadow = tw && tw.querySelector('.meadow'), eve = tw && tw.querySelector('.eve');
     if (!night || !tree || !meadow || !eve) return;
-    const ground = tw.querySelector('.ground'), card = tw.querySelector('.stump'), ns = document.querySelector('.ns');
+    const ground = tw.querySelector('.ground'), ns = document.querySelector('.ns');
     const base = night.getAttribute('style');
     const SKY = 192 / 128;                                         // night sky picture aspect
     const out = (t) => 1 - (1 - t) * (1 - t);                      // fast start, gentle finish
@@ -624,7 +776,7 @@ class Component extends DCLogic {
       const Nt = eve.offsetTop + eve.offsetHeight + 12;            // natural top of the night sky
       const k = Math.min(D, Math.max(0, vTop + vh - Nb));          // how far the scene is held
       const tf = k ? 'translateY(' + k.toFixed(1) + 'px)' : '';
-      tree.style.transform = tf; meadow.style.transform = tf; if (card) card.style.transform = tf;
+      tree.style.transform = tf; meadow.style.transform = tf;
       if (ground) { ground.style.transform = tf; ground.style.opacity = k ? '1' : '0'; }
       meadow.style.borderRadius = k ? '0' : '';
       // one fixed picture size, anchored to the bottom: growing taller only reveals more sky above
@@ -663,6 +815,27 @@ class Component extends DCLogic {
   renderVals() {
     if (!this.rootRef) this.rootRef = (el) => { this._root = el; };
     return { rootRef: this.rootRef };
+  }
+  startClash() {
+    const st = document.querySelector('.cl-stage');
+    if (!st) return;
+    const a = st.querySelector('.cl-a'), b = st.querySelector('.cl-b'), burst = st.querySelector('.cl-burst');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let hit = false;
+    const frame = () => {
+      const r = st.getBoundingClientRect(), vh = window.innerHeight;
+      // 0 when the stage enters at the bottom, 1 once its centre reaches 55% of the screen
+      const p = calm ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.45 + r.height * 0.5)));
+      const e = 1 - Math.pow(1 - p, 3), off = (1 - e) * 70;
+      a.style.transform = 'translate(-50%,-50%) translateX(' + (-off).toFixed(2) + 'vw) rotate(' + (-22 * e).toFixed(2) + 'deg)';
+      b.style.transform = 'translate(-50%,-50%) translateX(' + off.toFixed(2) + 'vw) rotate(' + (22 * e).toFixed(2) + 'deg)';
+      if (p >= 1 && !hit) { hit = true; burst.classList.add('on'); }
+      else if (p < 0.85 && hit) { hit = false; burst.classList.remove('on'); }
+    };
+    frame();
+    window.addEventListener('scroll', frame, { passive: true });
+    window.addEventListener('resize', frame);
+    this._clashOff = () => { window.removeEventListener('scroll', frame); window.removeEventListener('resize', frame); };
   }
 }
 const app = new Component(); app.renderVals(); app.componentDidMount();
