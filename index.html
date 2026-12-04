@@ -917,9 +917,9 @@ class Component extends DCLogic {
     if (!sl || !('IntersectionObserver' in window)) return;
     const img = sl.querySelector('.sl-fly');
     this._muted = false;
-    // Sleigh bells: CC0 recording "Bells of Santa Claus" by Joseph Sardin, bigsoundbank.com. Browsers only play it after the visitor has tapped or clicked the page once.
-    const snd = new Audio('audio/sleigh-bells.webm');
-    snd.preload = 'auto'; snd.volume = 0.6;
+    // Sleigh sound: "Tambourine Christmas Sound Effect 25" by BeetPro (royalty-free), supplied by the client. Browsers only play it after the visitor has tapped or clicked the page once.
+    const snd = new Audio('audio/santa-tambourine.webm');
+    snd.preload = 'auto'; snd.volume = 1;
     this._snd = snd;
     const chime = () => { if (this._muted) return; snd.currentTime = 0; snd.play().catch(() => {}); };
     // magic pixel dust: little glowing squares left behind the sleigh as it flies
