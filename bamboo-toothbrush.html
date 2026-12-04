@@ -250,11 +250,13 @@ a{color:#173B28}a:hover{color:#2E6043}
 .ft-art img{height:30%}
 }
 @media (max-width:640px) and (max-height:700px){.copy{padding-top:140px!important}}
-/* phone only: a few single pixel clouds drift left to right across the hero (behind the tree); one small cloud passes in front of the tree */
-.hclouds{position:absolute;inset:0;z-index:1;pointer-events:none}.clouds{position:absolute;z-index:2;left:0;right:0;top:calc(0.239 * min(1060px, 128vw) - 220px);height:220px;overflow:hidden;border-radius:0 0 28px 28px;pointer-events:none}.hc{position:absolute;left:0;height:auto;image-rendering:pixelated;will-change:transform;animation:hcDrift linear infinite both}.hc1{top:9%;width:96px;opacity:.9;animation-duration:110s;animation-delay:-40s}.hc2{top:58%;width:180px;animation-duration:140s;animation-delay:-95s}.hc3{top:77%;width:250px;animation-duration:170s;animation-delay:-30s}.hc4{bottom:18px;width:110px;animation-duration:80s;animation-delay:-55s}
-@media (max-width:640px){.hclouds{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}.clouds{display:block;position:absolute;z-index:2;left:0;right:0;top:calc(0.239 * min(1060px, 128vw) - 170px);height:170px;overflow:hidden;border-radius:0 0 28px 28px;pointer-events:none}.hc{position:absolute;left:0;height:auto;image-rendering:pixelated;will-change:transform;animation:hcDrift linear infinite both}.hc1{top:4%;width:58px;opacity:.9;animation-duration:58s;animation-delay:-20s}.hc2{top:63%;width:104px;animation-duration:80s;animation-delay:-52s}.hc3{top:79%;width:150px;animation-duration:96s;animation-delay:-14s}.hc4{bottom:14px;width:64px;animation-duration:46s;animation-delay:-30s}}
-@keyframes hcDrift{from{transform:translateX(-110%)}to{transform:translateX(100vw)}}
-@media (prefers-reduced-motion: reduce){.hc{animation:none;transform:translateX(30vw)}}
+/* the hero sky's own clouds, cut out of the sky picture (mirrored so it tiles), drift slowly left to right over the plain sky */
+.skydrift{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}.skydrift>div{display:flex;height:100%;width:max-content;will-change:transform;animation:skyDrift 160s linear infinite}.skydrift img{display:block;height:100%;width:auto;image-rendering:pixelated}
+@keyframes skyDrift{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+/* phone: the hero is tall and narrow, so the clouds are drawn smaller in two staggered rows */
+@media (max-width:640px){.skydrift>div{display:block;width:2746px;background:url(img/sky-clouds.webp) 0 0 / 1373px 377px repeat-x,url(img/sky-clouds.webp) 686px 377px / 1373px 377px repeat-x;image-rendering:pixelated;animation:skyDriftM 110s linear infinite}.skydrift img{display:none}}
+@keyframes skyDriftM{from{transform:translateX(-1373px)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion: reduce){.skydrift>div{animation:none}}
 @media (max-width:640px){.t-horse,.t-gift{display:none!important}.hero{height:calc(100vh - 58px)!important;height:calc(100svh - 58px)!important}.tw{padding-bottom:60px}.tree{margin-top:-60px!important}.meadow{bottom:calc(-1 * var(--mb) + 60px)}}
 @media (max-width:640px){.bx-about p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.bx-vals,.bx-quote{display:none!important}.bx-about p{opacity:1;font-size:14px}.bx-vals b{font-size:15px;margin:6px 0 0}.bx-steps li{padding:10px}.bx-steps li span:first-child{font-size:17px;margin-bottom:4px}.bx-coll .chips{grid-template-rows:auto}}
 .rv-on .rv{transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
