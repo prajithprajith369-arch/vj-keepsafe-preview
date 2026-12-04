@@ -73,14 +73,14 @@ a{color:#173B28}a:hover{color:#2E6043}
 .sl-fly{position:absolute;z-index:1;left:0;bottom:6%;width:clamp(220px,32vw,460px);aspect-ratio:928/309;opacity:0;filter:drop-shadow(0 0 1.5px rgba(235,245,255,.95)) drop-shadow(0 0 16px rgba(170,220,255,.6));will-change:transform,opacity}
 .sl-fly::before{content:'';position:absolute;z-index:-1;inset:-25% -10% -35% -15%;background:radial-gradient(closest-side,rgba(255,228,150,.32),rgba(190,170,255,.12) 55%,transparent)}
 .sl-fly img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.sleigh.fly .sl-fly{animation:sleighFly 7s cubic-bezier(.3,.15,.6,.9) both}
+.sleigh.fly .sl-fly{animation:sleighFly 6s linear both}
 /* two leg poses swap every 0.12s so the reindeer gallop */
 .sl-fly .lb{visibility:hidden}
 .sleigh.fly .la{animation:legA .24s steps(1) infinite}.sleigh.fly .lb{animation:legB .24s steps(1) infinite}
 @keyframes legA{0%{visibility:visible}50%{visibility:hidden}}@keyframes legB{0%{visibility:hidden}50%{visibility:visible}}
 .dust{position:absolute;z-index:0;width:var(--s);height:var(--s);background:var(--c);box-shadow:0 0 4px var(--c),0 0 10px var(--c),0 0 18px var(--c);animation:dust var(--t) linear forwards}
 @keyframes dust{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}40%{opacity:.5}55%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
-@keyframes sleighFly{0%{opacity:0;transform:translate(-105%,0) rotate(-8deg)}8%{opacity:1}55%{transform:translate(calc(50vw - 50%),calc(-28vh + 10px)) rotate(-11deg)}62%{transform:translate(calc(58vw - 50%),-33vh) rotate(-10deg)}92%{opacity:1}100%{opacity:0;transform:translate(105vw,-62vh) rotate(-12deg)}}
+@keyframes sleighFly{0%{opacity:0;transform:translate(-105%,0) rotate(-9deg)}6%{opacity:1}94%{opacity:1}100%{opacity:0;transform:translate(105vw,-62vh) rotate(-11deg)}}
 .bell-btn{position:absolute;z-index:2;right:clamp(14px,2.5vw,28px);bottom:clamp(14px,2.5vw,28px);width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(246,243,232,.5);background:rgba(11,20,64,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#F6F3E8;display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
 .bell-btn:hover{transform:translateY(-2px);background:rgba(11,20,64,.7)}
 .bell-btn:focus-visible{outline:3px solid #F6F3E8;outline-offset:3px}
@@ -557,7 +557,7 @@ a{color:#173B28}a:hover{color:#2E6043}
   <!-- On the night sky: send people to the store to choose and customise -->
   <section class="ns" aria-labelledby="ns-title">
     <div class="sleigh" aria-hidden="true"><div class="sl-fly"><img src="img/santa-body.webp" alt="" decoding="async"><img class="la" src="img/santa-legs-a.webp" alt="" decoding="async"><img class="lb" src="img/santa-legs-b.webp" alt="" decoding="async"></div></div>
-    <button class="bell-btn" type="button" aria-pressed="true" aria-label="Magic chime sound on. Tap to replay, press again to mute."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path><path class="off" d="M3 3l18 18"></path></svg></button>
+    <button class="bell-btn" type="button" aria-pressed="true" aria-label="Sleigh bell sound on. Tap to replay, press again to mute."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path><path class="off" d="M3 3l18 18"></path></svg></button>
     <p class="ns-eb">Made to order</p>
     <h2 id="ns-title">Tell us what you&#8217;d love us to make</h2>
     <p class="ns-lede">Browse the full range on the V&amp;J Keepsafe Creations store, pick a piece you like, and share the names, colours and little details. We handcraft it just for you.</p>
@@ -616,8 +616,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (this._sleighIO) this._sleighIO.disconnect();
     clearInterval(this._dustT);
-    if (this._unlock) { window.removeEventListener('pointerdown', this._unlock); window.removeEventListener('keydown', this._unlock); }
-    if (this._ac) this._ac.close();
+    if (this._snd) this._snd.pause();
     clearTimeout(this._t);
     cancelAnimationFrame(this._raf);
     if (this._mqStop) this._mqStop();
@@ -918,27 +917,11 @@ class Component extends DCLogic {
     if (!sl || !('IntersectionObserver' in window)) return;
     const img = sl.querySelector('.sl-fly');
     this._muted = false;
-    // Browsers only allow sound after the visitor has clicked or tapped the page once, so the audio is unlocked on the first gesture.
-    const unlock = () => { try { if (!this._ac) this._ac = new (window.AudioContext || window.webkitAudioContext)(); if (this._ac.state === 'suspended') this._ac.resume(); } catch (e) {} };
-    this._unlock = unlock;
-    window.addEventListener('pointerdown', unlock, { passive: true });
-    window.addEventListener('keydown', unlock);
-    // a soft, quiet rising chime (music-box notes) instead of loud bells
-    const chime = () => {
-      const ac = this._ac;
-      if (this._muted || !ac || ac.state !== 'running') return;
-      const out = ac.createGain(); out.gain.value = 0.05; out.connect(ac.destination);
-      const t0 = ac.currentTime + 0.05;
-      [1047, 1319, 1568, 1760, 2093, 2637, 3136, 2637, 3520].forEach((f, i) => {
-        const t = t0 + i * 0.16 + (i > 6 ? 0.12 : 0);
-        [[1, 1], [2, 0.25], [3.01, 0.08]].forEach(([m, a]) => {
-          const o = ac.createOscillator(), g = ac.createGain();
-          o.type = 'sine'; o.frequency.value = f * m;
-          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(a, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
-          o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.5);
-        });
-      });
-    };
+    // Sleigh bells: CC0 recording "Bells of Santa Claus" by Joseph Sardin, bigsoundbank.com. Browsers only play it after the visitor has tapped or clicked the page once.
+    const snd = new Audio('audio/sleigh-bells.webm');
+    snd.preload = 'auto'; snd.volume = 0.6;
+    this._snd = snd;
+    const chime = () => { if (this._muted) return; snd.currentTime = 0; snd.play().catch(() => {}); };
     // magic pixel dust: little glowing squares left behind the sleigh as it flies
     const cols = ['#FFE58A', '#FFF6D8', '#FFB3D1', '#B8F5D8', '#A8DCFF'];
     const spawn = () => {
@@ -967,9 +950,8 @@ class Component extends DCLogic {
     this._sleighIO = new IntersectionObserver((en) => { en.forEach((x) => { if (x.isIntersecting) fly(); }); }, { threshold: 0.35 });
     this._sleighIO.observe(ns);
     if (btn) btn.addEventListener('click', () => {
-      unlock();
-      if (btn.getAttribute('aria-pressed') === 'true' && sl.classList.contains('fly')) { this._muted = true; btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Magic chime sound off. Press to turn it on.'); return; }
-      this._muted = false; btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', 'Magic chime sound on. Tap to replay, press again to mute.');
+      if (btn.getAttribute('aria-pressed') === 'true' && sl.classList.contains('fly')) { this._muted = true; snd.pause(); btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Sleigh bell sound off. Press to turn it on.'); return; }
+      this._muted = false; btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', 'Sleigh bell sound on. Tap to replay, press again to mute.');
       sl.classList.remove('fly'); void img.offsetWidth; setTimeout(fly, 30);
     });
   }
